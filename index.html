@@ -140,8 +140,8 @@ ul.chk li.done label{color:var(--muted);text-decoration:line-through}
 /* AIのあるなしで出し分ける */
 body.noai .ai-only{display:none !important}
 body:not(.noai) .noai-only{display:none !important}
-.chk{display:inline-block;font-size:11px;padding:1px 6px;border-radius:999px;background:#fdecea;color:#8a1c12;margin-left:6px}
-.chk.ok{background:#e8f5e9;color:#1b5e20}
+.vchk{display:inline-block;font-size:11px;padding:1px 6px;border-radius:999px;background:#fdecea;color:#8a1c12;margin-left:6px}
+.vchk.ok{background:#e8f5e9;color:#1b5e20}
 .src a{color:var(--accent)}
 @media (pointer:coarse){
   body{font-size:16px}
@@ -905,7 +905,7 @@ function resRow(r,withDel){
   var nm=el("div","nm",r.name);
   var kb=el("span","kind"+(r.kind==="informal"?" informal":""),kindName(r.kind));
   nm.appendChild(document.createTextNode(" "));nm.appendChild(kb);
-  if(r.src)nm.appendChild(el("span","chk"+(r.checked?" ok":""),r.checked?"確かめた":"要確認"));
+  if(r.src)nm.appendChild(el("span","vchk"+(r.checked?" ok":""),r.checked?"確かめた":"要確認"));
   var bits=[];if(r.area)bits.push(r.area);bits.push("費用 "+costName(r.cost));if(r.note)bits.push(r.note);
   var sub=el("div","sub",bits.join("　／　"));
   mid.appendChild(nm);mid.appendChild(sub);
