@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>訪問の声から様式へ</title>
+<meta name="claude:search" content="居宅介護支援の担当者が、訪問や面談で話した内容を入れて、支援経過（第5表）・モニタリング・アセスメントの整理・サービス担当者会議の要点（第4表）の下書きにする道具です。様式の空の枠を出す、話した文から本人の言葉や約束ごとを拾う、埋まり具合をチェックする、困りごとから登録済みの地域資源をしぼる、までAIなしで動きます。落ち着いた深緑の業務画面。ケアマネの記録支援ツール。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 画面の見立て：左に素材（声・メモ・拾い出し）、右に枠と下書き。幅が狭いと縦に積む一本道 */
+:root{
+  --bg:#f4f7f5;
+  --panel:#ffffff;
+  --panel2:#eef3f0;
+  --ink:#16211f;
+  --muted:#5b6b67;
+  --line:#d7e0dc;
+  --accent:#0f6b5c;
+  --accent-soft:#e2efeb;
+  --warn:#9a5600;
+  --warn-soft:#fbf0e2;
+  --good:#276b43;
+  --crit:#9e2f28;
+  --crit-soft:#fbeceb;
+  --disp:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+  --body:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Noto Sans JP','Meiryo',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111917;--panel:#19211f;--panel2:#202a27;--ink:#e7efeb;--muted:#9bada8;--line:#2d3a36;
+    --accent:#52c3ab;--accent-soft:#16302b;--warn:#e0a96a;--warn-soft:#2d2518;--good:#73c796;
+    --crit:#e58d85;--crit-soft:#2f1d1c;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111917;--panel:#19211f;--panel2:#202a27;--ink:#e7efeb;--muted:#9bada8;--line:#2d3a36;
+  --accent:#52c3ab;--accent-soft:#16302b;--warn:#e0a96a;--warn-soft:#2d2518;--good:#73c796;
+  --crit:#e58d85;--crit-soft:#2f1d1c;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--disp);font-weight:700;text-wrap:balance;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 72px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+header.top .wrap{padding-top:18px;padding-bottom:14px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+header.top h1{font-size:22px;letter-spacing:.01em}
+header.top p{margin:0;color:var(--muted);font-size:13px}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{padding:0 18px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);
+  font-family:var(--disp);font-weight:500;font-size:14px;padding:12px 14px;cursor:pointer;white-space:nowrap}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+section.page{display:none;padding-top:22px}
+section.page.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.card > h2{font-size:16px}
+.card > h3{font-size:14px;font-weight:500;color:var(--muted);font-family:var(--disp)}
+.step{display:flex;align-items:baseline;gap:10px;margin:0}
+.step .n{font-family:var(--disp);font-weight:700;font-size:12px;color:var(--accent);background:var(--accent-soft);
+  border-radius:20px;padding:2px 9px;flex:0 0 auto;font-variant-numeric:tabular-nums}
+label.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+input[type=text],input[type=date],select,textarea{font-family:var(--body);font-size:16px;color:var(--ink);
+  background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:9px 11px;width:100%}
+textarea{line-height:1.7;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row > *{min-width:0}
+.row .grow{flex:1 1 180px}
+button.btn{font-family:var(--disp);font-weight:500;font-size:14px;border-radius:7px;padding:10px 15px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:42px}
+button.btn:hover{border-color:var(--accent)}
+button.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button.btn.main{color:#06211c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.btn.main{color:#06211c}}
+button.btn.main:hover{filter:brightness(1.08)}
+button.btn[disabled]{opacity:.5;cursor:default}
+button.btn.small{font-size:13px;padding:6px 10px;min-height:34px}
+button.btn.danger{color:var(--crit);border-color:var(--crit)}
+button.mic{display:inline-flex;align-items:center;gap:7px}
+button.mic.on{background:var(--crit-soft);border-color:var(--crit);color:var(--crit)}
+button.mic .dot{width:9px;height:9px;border-radius:9px;background:currentColor;flex:0 0 auto}
+button.mic.on .dot{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){button.mic.on .dot{animation:none}}
+.note{font-size:13px;line-height:1.7;border-radius:8px;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.note.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--ink)}
+.note.crit{background:var(--crit-soft);border-color:var(--crit);color:var(--ink)}
+.note b{color:var(--ink)}
+.note ul{margin:6px 0 0;padding-left:1.2em}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-family:var(--disp);font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--panel2);
+  color:var(--muted);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:34px}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kind{font-family:var(--disp);font-size:11px;font-weight:500;border-radius:4px;padding:2px 7px;white-space:nowrap;
+  border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.kind.informal{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.out{font-family:var(--body);min-height:260px}
+.res{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.res .r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;
+  border-top:1px solid var(--line);background:var(--panel)}
+.res .r:first-child{border-top:0}
+.res .r .nm{font-family:var(--disp);font-weight:500}
+.res .r .sub{font-size:12.5px;color:var(--muted)}
+.res .r input[type=checkbox]{width:18px;height:18px;margin-top:4px}
+.res .r .acts{display:flex;gap:6px;align-items:center}
+.muted{color:var(--muted);font-size:13px}
+.hr{height:1px;background:var(--line);border:0;margin:2px 0}
+details summary{cursor:pointer;font-family:var(--disp);font-weight:500;font-size:14px;color:var(--accent);padding:4px 0}
+details summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sticky-note{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;max-width:min(560px,calc(100% - 36px));
+  background:var(--ink);color:var(--bg);border-radius:8px;padding:11px 15px;font-size:13.5px;line-height:1.6;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.hide{display:none !important}
+dl.about{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}
+dl.about dt{font-family:var(--disp);font-weight:500;color:var(--accent)}
+dl.about dd{margin:0}
+/* 拾い出し */
+.pick{display:flex;flex-direction:column;gap:10px}
+.pick h4{font-family:var(--disp);font-size:13px;font-weight:500;margin:0;color:var(--accent)}
+.pick ul{margin:4px 0 0;padding-left:1.1em;font-size:13.5px;line-height:1.7}
+.pick li{margin-bottom:3px}
+.pick .none{font-size:13px;color:var(--muted);margin:2px 0 0}
+/* チェック */
+ul.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+ul.chk li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.6;padding:3px 0}
+ul.chk input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}
+ul.chk li.done label{color:var(--muted);text-decoration:line-through}
+.cnt{font-family:var(--disp);font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+.cnt.ok{color:var(--good)}
+/* AIのあるなしで出し分ける */
+body.noai .ai-only{display:none !important}
+body:not(.noai) .noai-only{display:none !important}
+@media (pointer:coarse){
+  body{font-size:16px}
+  button.btn{font-size:15px;min-height:46px}
+  .chip{min-height:40px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>訪問の声から様式へ</h1>
+    <p>居宅介護支援　話した内容を記録の形に／サービスの組み立てを考える</p>
+  </div>
+</header>
+<nav class="tabs" role="tablist" aria-label="画面">
+  <div class="wrap">
+    <button role="tab" data-tab="make" aria-selected="true">記録をつくる</button>
+    <button role="tab" data-tab="plan" aria-selected="false">サービスの組み立て</button>
+    <button role="tab" data-tab="res" aria-selected="false">地域の資源</button>
+    <button role="tab" data-tab="pol" aria-selected="false">決めごと</button>
+    <button role="tab" data-tab="about" aria-selected="false">この道具について</button>
+  </div>
+</nav>
+<main class="wrap">
+
+<!-- ========== 記録をつくる ========== -->
+<section class="page on" id="p-make">
+  <div class="grid2">
+    <div class="col">
+
+      <div class="card">
+        <h2 class="step"><span class="n">1</span>どの場面の記録か</h2>
+        <div class="row">
+          <label class="fld grow">呼び名（整理番号か頭文字）
+            <input type="text" id="alias" placeholder="例：A様／No.128" autocomplete="off">
+          </label>
+          <label class="fld grow">いつ
+            <input type="date" id="date">
+          </label>
+        </div>
+        <label class="fld">場面
+          <select id="scene"></select>
+        </label>
+        <div class="note hide" id="aliasWarn"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="step"><span class="n">2</span>話した内容を入れる</h2>
+        <div class="row">
+          <button class="btn mic hide" id="micMake" data-mic="raw"><span class="dot"></span><span class="lab">話して入れる</span></button>
+          <button class="btn small" id="clearRaw">空にする</button>
+          <span class="muted" id="rawCount">0字</span>
+        </div>
+        <textarea id="raw" rows="13" placeholder="思い出した順でかまいません。そのまま話した言葉で。&#10;&#10;例）今日の訪問。ご本人は先週より足のむくみが引いていて、台所まで手すりを伝って歩けた。ただ夜のトイレが間に合わないことが二回あって、本人は人に言いたくない様子。長女は週末だけ来ていて、平日の夕食が困っている。前のデイは人が多くて疲れると言っていた。"></textarea>
+        <div class="note hide" id="nameHit"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="step"><span class="n">3</span>話した内容から拾う</h2>
+        <p class="muted" style="margin:0">言い回しを手がかりに、入れた文を3つに仕分けます。<b>ただの言葉さがしなので、取りこぼしも見当ちがいも混ざります。</b>もとの文を読み直す手間を減らすためのものです。</p>
+        <div class="row">
+          <button class="btn" id="goPick">拾う</button>
+          <button class="btn small" id="copyPick">まとめてコピー</button>
+          <span class="muted" id="pickMsg"></span>
+        </div>
+        <div class="pick" id="pickOut"></div>
+      </div>
+
+      <div class="card">
+        <h3>名前の置き換え（この画面を閉じると消えます）</h3>
+        <p class="muted" style="margin:0">声で話すと実名が入ります。ここに実名と呼び名を書いて「置き換える」を押すと、上の文の中の実名が呼び名に変わります。<b>この表はどこにも保存しません。</b></p>
+        <div id="swapRows" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="row">
+          <button class="btn small" id="addSwap">行を足す</button>
+          <button class="btn small" id="doSwap">置き換える</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h2 class="step"><span class="n">4</span>どの様式にするか</h2>
+        <div class="chips" id="formChips"></div>
+        <p class="muted" id="formAbout" style="margin:0"></p>
+        <div class="row">
+          <button class="btn" id="goFrame">空の枠を出す</button>
+          <button class="btn main ai-only" id="goDraft">下書きを作る</button>
+          <button class="btn small hide ai-only" id="stopDraft">やめる</button>
+        </div>
+        <p class="muted ai-only" style="margin:0">「下書きを作る」をはじめて押したときだけ、Claudeを使ってよいかの確認が出ます。読んでご自身で許可してください。</p>
+        <p class="muted noai-only" style="margin:0">この画面ではAIの下書きは使えません。枠を出して、左の「拾う」を見ながらご自身で書いてください。</p>
+      </div>
+
+      <div class="card">
+        <h2 class="step"><span class="n">5</span>下書き</h2>
+        <textarea id="draft" class="out" rows="17" placeholder="「空の枠を出す」を押すと、この様式の見出しが出ます。（　）のところを埋めてください。"></textarea>
+        <div class="row">
+          <button class="btn" id="copyDraft">この形でコピー</button>
+          <button class="btn small" id="saveDraft">残しておく</button>
+          <span class="muted" id="copyMsg"></span>
+        </div>
+        <hr class="hr">
+        <details id="chkBox">
+          <summary>書けたか確かめる　<span class="cnt" id="chkCnt"></span></summary>
+          <ul class="chk" id="chkList"></ul>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>残した下書き</h3>
+        <div id="draftList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== サービスの組み立て ========== -->
+<section class="page" id="p-plan">
+  <div class="grid2">
+    <div class="col">
+      <div class="card">
+        <h2 class="step"><span class="n">1</span>どうなりたいか</h2>
+        <label class="fld">本人の望む暮らし・目標（本人の言葉のまま）
+          <textarea id="goal" rows="3" placeholder="例）自分の家の台所で、簡単なものは自分で作って食べたい"></textarea>
+        </label>
+        <label class="fld">いま使っているもの（種別でかまいません）
+          <textarea id="now" rows="2" placeholder="例）通所介護 週2、訪問看護 週1、長女が週末に買い物"></textarea>
+        </label>
+        <label class="fld">うまくいっていないこと・困りごと
+          <textarea id="trouble" rows="3" placeholder="例）平日の夕食。夜のトイレ。人の多い場所が苦手。"></textarea>
+        </label>
+        <div class="row">
+          <button class="btn mic hide" id="micPlan" data-mic="trouble"><span class="dot"></span><span class="lab">話して入れる</span></button>
+          <label class="ai-only" style="display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)">
+            <input type="checkbox" id="useRaw" style="width:18px;height:18px"> 「記録をつくる」に入れた話も材料にする
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="step"><span class="n">2</span>困っているのはどこか</h2>
+        <p class="muted" style="margin:0">選ぶと、登録した資源の中から合いそうなものを右に出します。<b>AIは使いません。</b>登録にある名前しか出ないので、ありもしない事業所が出てくることはありません。</p>
+        <div class="chips" id="needChips"></div>
+      </div>
+
+      <div class="card ai-only">
+        <h3>案に使う資源</h3>
+        <p class="muted" style="margin:0">AIに案を出してもらうとき、チェックした資源だけ名前を挙げます。</p>
+        <div id="planRes"></div>
+        <div class="row">
+          <button class="btn small" id="allRes">全部チェック</button>
+          <button class="btn small" id="noRes">全部はずす</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h2 class="step"><span class="n">3</span>合いそうな資源</h2>
+        <div id="needOut"></div>
+      </div>
+
+      <div class="card ai-only">
+        <h2 class="step"><span class="n">4</span>組み合わせの案を出す</h2>
+        <div class="row">
+          <button class="btn main" id="goPlan">案を出す</button>
+          <button class="btn small hide" id="stopPlan">やめる</button>
+        </div>
+        <p class="muted" style="margin:0">インフォーマルを必ず一度は検討します。単位数と自己負担の計算はしません。限度額に収まるかはご自身で確かめてください。</p>
+        <textarea id="planOut" class="out" rows="20" placeholder="ここに案が出ます。そのまま計画書にはせず、ご自身の判断で選んでください。"></textarea>
+        <div class="row">
+          <button class="btn" id="copyPlan">この形でコピー</button>
+          <span class="muted" id="copyMsg2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 地域の資源 ========== -->
+<section class="page" id="p-res">
+  <div class="grid2">
+    <div class="card">
+      <h2>貼り込む</h2>
+      <p class="muted" style="margin:0">「居宅の管理ボード」の設定から書き出したJSON、記録アシスタントの資源一覧、あるいは行ごとの文のどれでも読み込めます。行で書くときは <b>名前／種別／範囲／費用／メモ</b> の順に「／」かタブか読点で区切ってください。</p>
+      <textarea id="resIn" rows="9" placeholder="例）&#10;ふれあいサロン東／インフォーマル／○○町内／無料／第2・第4水曜の午後、送迎なし、体操とお茶&#10;配食の会／インフォーマル／市内全域／一部／夕食の弁当、安否確認つき、前日までの申し込み"></textarea>
+      <div class="row">
+        <button class="btn main" id="doImport">読み込む</button>
+        <button class="btn small" id="doExport">いまの一覧を書き出す</button>
+      </div>
+      <div class="note hide" id="impMsg"></div>
+      <hr class="hr">
+      <h3>1件ずつ足す</h3>
+      <div class="row">
+        <label class="fld grow">名前<input type="text" id="nName" placeholder="事業所名・団体名（公開されているもの）"></label>
+        <label class="fld grow">種別<select id="nKind"></select></label>
+      </div>
+      <div class="row">
+        <label class="fld grow">範囲<input type="text" id="nArea" placeholder="例：○○町内／市内全域"></label>
+        <label class="fld grow">費用<select id="nCost"></select></label>
+      </div>
+      <label class="fld">メモ・条件<input type="text" id="nNote" placeholder="例：第2・第4水曜の午後、送迎なし、要介護でも可"></label>
+      <p class="muted" style="margin:0">メモに「配食」「入浴」「送迎」「見守り」などの言葉を入れておくと、困りごとからの絞り込みで見つかりやすくなります。</p>
+      <div class="row"><button class="btn" id="addRes">足す</button></div>
+    </div>
+
+    <div class="card">
+      <h2>一覧 <span class="muted" id="resCount"></span></h2>
+      <div class="chips" id="resFilter"></div>
+      <div id="resList"></div>
+      <p class="muted" style="margin:0">利用者の氏名・住所・電話はここに書かないでください。ここに入れてよいのは<b>サービスを出す側の公開情報</b>だけです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 決めごと ========== -->
+<section class="page" id="p-pol">
+  <div class="grid2">
+    <div class="card ai-only">
+      <h2>この事業所の決め</h2>
+      <p class="muted" style="margin:0">ここに書いたことは、AIに下書きと案をつくってもらうときに毎回そえられます。</p>
+      <label class="fld">利用者の書き表し方
+        <input type="text" id="pCall" placeholder="例：ご本人／利用者様　と書く">
+      </label>
+      <label class="fld">使わない言葉
+        <input type="text" id="pNg" placeholder="例：「問題行動」「拒否」は使わない">
+      </label>
+      <label class="fld">必ず守ること
+        <textarea id="pMust" rows="4" placeholder="例：本人の言葉はかぎかっこでそのまま残す／家族の評価は書かない"></textarea>
+      </label>
+      <div class="row"><span class="muted">打つとそのまま保存されます。</span></div>
+    </div>
+    <div class="card">
+      <h2>持ち出しと片づけ</h2>
+      <p class="muted" style="margin:0">この道具の中身は、お使いの端末の中だけに残ります。別の端末には移りません。移すときは下の書き出しと貼り戻しを使ってください。<b>月に一度は書き出して控えておくと安心です。</b></p>
+      <div class="row">
+        <button class="btn" id="expAll">全部書き出す</button>
+        <button class="btn" id="impAllBtn">貼り戻す</button>
+      </div>
+      <textarea id="allBox" rows="7" placeholder="ここに書き出します。貼り戻すときはここに貼って「貼り戻す」。"></textarea>
+      <hr class="hr">
+      <h3>消す</h3>
+      <div class="row">
+        <button class="btn danger small" id="wipe1">中身を全部消す</button>
+        <button class="btn danger small hide" id="wipe2">本当に消す</button>
+      </div>
+      <p class="muted" style="margin:0">名前の置き換え表はもともと保存していないので、画面を閉じれば消えています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== この道具について ========== -->
+<section class="page" id="p-about">
+  <div class="grid2">
+    <div class="card">
+      <h2>何ができるか</h2>
+      <h3 style="color:var(--accent)">AIを使わずにできること</h3>
+      <dl class="about">
+        <dt>枠</dt><dd>様式の見出しと項目を空で出す。何を書く欄かで迷わなくなります。</dd>
+        <dt>拾う</dt><dd>入れた文から「本人・家族の言葉」「日付と約束ごと」「困りごと」を仕分けて並べる。言葉さがしなので取りこぼします。</dd>
+        <dt>確かめ</dt><dd>様式ごとに、書けたかどうかを一つずつ確かめる。</dd>
+        <dt>しぼる</dt><dd>困りごとを選ぶと、登録した資源の中から合いそうなものを出す。インフォーマルは別枠で見せます。</dd>
+        <dt>台帳</dt><dd>地域の資源の貼り込み・追加・書き出し。名前の置き換え。下書きの控え（20件）。</dd>
+      </dl>
+      <h3 style="color:var(--accent)">AIが要ること</h3>
+      <dl class="about">
+        <dt>口述</dt><dd>「話して入れる」。<b>マイクの音声はClaude（Anthropic）に送られて文字になります。</b>ChromeかClaudeデスクトップ版の画面だけで、それ以外ではボタンが出ません。</dd>
+        <dt>下書き</dt><dd>「下書きを作る」。入れた文がClaudeに送られます。話すと実名が入るので、送る前に「名前の置き換え」で呼び名に直してください。</dd>
+        <dt>案</dt><dd>「案を出す」。目標・困りごと・チェックした資源がClaudeに送られます。</dd>
+      </dl>
+      <div class="note noai-only">この画面ではAIの3つは出ていません。枠・拾う・確かめ・しぼるだけでお使いいただけます。</div>
+      <p class="muted" style="margin:0">録音したファイルを読ませることはできません。先に文字にしてから貼ってください。</p>
+    </div>
+    <div class="card">
+      <h2>できないこと・気をつけること</h2>
+      <div class="note"><b>名前を持ちません。</b>利用者の氏名・住所・電話番号を入れる欄はどこにも作っていません。呼び名は整理番号か頭文字で。地域の資源には事業所名・団体名（公開情報）を入れてかまいません。</div>
+      <div class="note"><b>お金の計算をしません。</b>単位数・自己負担額・区分支給限度基準額の数字は出しません。限度額に収まるかは、いつもの計算で確かめてください。</div>
+      <div class="note"><b>無い名前を作りません。</b>しぼり込みで出るのは登録した資源だけです。AIの下書きと案にも、登録していない事業所名・団体名・自治体名・制度名・加算名を書かないよう指示しています。それでも出てきたら、そこは信じずに確かめてください。</div>
+      <div class="note"><b>下書きは下書きです。</b>（　）や【要確認：…】は、話に出ていないので書けなかったところです。埋めてから記録ソフトに貼ってください。</div>
+      <div class="note"><b>印刷はできません。</b>コピーして、いつもの記録ソフトやワープロに貼ってから印刷してください。</div>
+      <div class="note"><b>端末をまたぎません。</b>事務所のパソコンで入れたものは、家のパソコンやスマホには出ません。「決めごと」の書き出しで移してください。</div>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="sticky-note hide" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var HAS_AI=!!(window.claude&&window.claude.use);
+if(!HAS_AI)document.body.classList.add("noai");
+/* window.claude が遅れて入ることがあるので、無いときは二度だけ見にいく */
+function aiLater(){
+  if(HAS_AI||!(window.claude&&window.claude.use))return;
+  HAS_AI=true;document.body.classList.remove("noai");
+  initAI();renderRes();renderPlanRes();renderNeeds();
+}
+
+var LS="koe.v1";
+var KINDS=[["informal","インフォーマル"],["kogai","保険外の公的"],["kaigo","介護保険"],["iryo","医療"],["soudan","相談窓口"],["other","その他"]];
+var COSTS=[["free","無料"],["part","一部"],["all","全額"],["unknown","未確認"]];
+var SCENES=["訪問","面談（自宅以外）","電話","サービス担当者会議","モニタリング訪問","退院前カンファレンス","関係者とのやりとり","その他"];
+
+var FORMS={
+  keika:{
+    nm:"支援経過（第5表）",
+    about:"日付と時系列で、誰と何をして、本人・家族が何と言い、こちらが何を判断して次に何をするかを並べます。",
+    frame:function(){return [
+      "年月日："+(S.date||"")+"　場面："+(S.scene||""),
+      "",
+      "（誰と、どこで、何をしたか）",
+      "",
+      "（本人・家族が言ったこと）「　」",
+      "",
+      "（見て分かったこと。できていたこと、できなくなっていたこと）",
+      "",
+      "（こちらの判断と、その理由）",
+      "",
+      "次回：（いつ・誰が・何を）"
+    ].join("\n");},
+    chk:["日付と場面を書いた","誰と、どこで、何をしたかを書いた","本人の言葉をかぎかっこでそのまま残した",
+      "見て分かったことを書いた","こちらの判断と、その理由を書いた","次にすること（いつ・誰が）を書いた"],
+    ask:[
+      "居宅介護支援経過（第5表）に貼れる形の下書きを作ってください。",
+      "",
+      "【形】",
+      "1行目に「年月日／場面」。そのあと本文を続けます。箇条書きにせず、ふだんの経過記録の文体（です・ます調ではない記録体）で書いてください。",
+      "本文には次の4つが順に入るようにします。見出しは付けません。",
+      "・誰と、どこで、何をしたか",
+      "・本人・家族が言ったこと（本人の言葉はかぎかっこで残す）",
+      "・見て分かったこと（様子・できていたこと・できなくなっていたこと）",
+      "・こちらの判断と、次にすること（いつ・誰が）",
+      "最後の行に「次回：」として、次の予定か確かめることを1行で書いてください。"
+    ].join("\n")
+  },
+  monitor:{
+    nm:"モニタリングの記録",
+    about:"目標ごとに、どこまで来ているか／本人の受けとめ／サービスの実施状況／見直しが要るかを並べます。第5表に書く運用でも、事業所のモニタリングシートでも貼れる形にします。",
+    frame:function(){return [
+      "年月日："+(S.date||"")+"　場面："+(S.scene||"")+"　だれに会ったか：",
+      "",
+      "【目標1：　　　　　　　　　】",
+      "　いまの様子（できていること／できていないこと）：",
+      "　本人・家族の受けとめ：「　」",
+      "　サービスの実施状況（種別で）：",
+      "　続けるか、見直すか（理由も）：",
+      "",
+      "【目標2：　　　　　　　　　】",
+      "　いまの様子：",
+      "　本人・家族の受けとめ：",
+      "　サービスの実施状況：",
+      "　続けるか、見直すか：",
+      "",
+      "【全体として】（いま手を打つところ）",
+      "",
+      "次の見直し："
+    ].join("\n");},
+    chk:["目標ごとに分けて書いた","本人・家族の受けとめを本人の言葉で書いた","サービスの実施状況を書いた",
+      "続けるか見直すかを、理由つきで書いた","全体として手を打つところを書いた","次の見直し時期に触れた"],
+    ask:[
+      "モニタリングの記録の下書きを作ってください。",
+      "",
+      "【形】",
+      "最初に「年月日／場面／だれに会ったか」を1行。",
+      "そのあと、話に出ている目標ごとに次の見出しで書きます。目標が話から読み取れないときは「【目標：要確認：話に出ていません】」とし、分かることだけ書いてください。",
+      "【目標】（本人の言葉に近い形で）",
+      "　・いまの様子（できていること／できていないこと）",
+      "　・本人・家族の受けとめ（言葉はかぎかっこで残す）",
+      "　・サービスの実施状況（種別で。回数が話に無ければ書かない）",
+      "　・続けるか、見直すか（理由も）",
+      "最後に【全体として】を置き、いま手を打つところを2〜3行で書いてください。"
+    ].join("\n")
+  },
+  assess:{
+    nm:"アセスメントの聞き取り整理",
+    about:"聞き取った内容を領域ごとに並べ替えて、抜けているところを洗い出します。公的な課題分析標準項目の様式そのものではありません。",
+    frame:function(){return [
+      "聞き取り日："+(S.date||"")+"　場面："+(S.scene||""),
+      "",
+      "■ からだと病気のこと",
+      "",
+      "■ 日々の動作（起きる・歩く・食べる・排泄・入浴・服薬）",
+      "",
+      "■ 暮らしの場と環境（住まい・段差・火の元・買い物の足）",
+      "",
+      "■ 本人の思いと望む暮らし（本人の言葉をそのまま）「　」",
+      "",
+      "■ 家族・まわりの人の状況と意向",
+      "",
+      "■ いま使っているサービスと制度の利用（金額は書かない）",
+      "",
+      "■ 次に聞くこと"
+    ].join("\n");},
+    chk:["からだと病気のこと","日々の動作","暮らしの場と環境","本人の思いと望む暮らし（本人の言葉で）",
+      "家族・まわりの人の状況と意向","いま使っているサービスと制度","次に聞くことを書き出した"],
+    ask:[
+      "聞き取った内容を、アセスメントに書き写しやすいように領域ごとに並べ替えてください。",
+      "様式の清書ではなく、下ごしらえです。",
+      "",
+      "【形】次の領域ごとに、話に出ていたことだけを短い行で並べます。出ていない領域は見出しだけ残して「【要確認：話に出ていません】」と書いてください。",
+      "・からだと病気のこと",
+      "・日々の動作（起きる・歩く・食べる・排泄・入浴・服薬）",
+      "・暮らしの場と環境（住まい・段差・火の元・買い物の足）",
+      "・本人の思いと望む暮らし（本人の言葉をかぎかっこでそのまま）",
+      "・家族・まわりの人の状況と意向",
+      "・いま使っているサービスとお金・制度の利用（金額は書かない）",
+      "最後に【次に聞くこと】として、計画を立てる前に確かめたいことを3〜5行で挙げてください。"
+    ].join("\n")
+  },
+  kaigi:{
+    nm:"サービス担当者会議の要点（第4表）",
+    about:"開催日・場所・出席者・検討した項目・検討内容・結論・残された課題にふり分けます。",
+    frame:function(){return [
+      "開催日時："+(S.date||"")+"　　時　分　〜　　時　分",
+      "開催場所：",
+      "",
+      "出席者（所属・職種・氏名）",
+      "　・",
+      "　・",
+      "本人・家族の出席：",
+      "照会（やむを得ず欠席した先と、意見を求めた記録）：",
+      "",
+      "検討した項目",
+      "　1.",
+      "　2.",
+      "",
+      "検討内容",
+      "　1.",
+      "　2.",
+      "",
+      "結論（誰が・何を・いつまでに）",
+      "",
+      "残された課題（次回の開催時期）"
+    ].join("\n");},
+    chk:["開催日時・場所を書いた","出席者を所属と職種で書いた","本人・家族の出席の有無を書いた",
+      "検討した項目を挙げた","検討内容を項目ごとに書いた","結論（誰が何をいつまでに）を書いた",
+      "残された課題と次回の開催時期を書いた","欠席した先がある場合、照会の記録を残した"],
+    ask:[
+      "サービス担当者会議の要点（第4表）に貼れる形の下書きを作ってください。",
+      "",
+      "【形】次の見出しをこの順で置き、話から読み取れることを入れます。読み取れない欄は「【要確認：…】」と書いて空けておいてください。",
+      "開催日時：",
+      "開催場所：",
+      "出席者（所属・職種）：　※話に出た所属と職種のみ。出ていない人を足さない",
+      "本人・家族の出席：",
+      "検討した項目：（番号を振って並べる）",
+      "検討内容：（項目ごとに、誰が何と言ったかが分かるように）",
+      "結論：（決まったこと。誰が何をいつまでに）",
+      "残された課題（次回の開催時期）：",
+      "",
+      "欠席した事業所があって、照会で意見を求めたことが話に出ていれば、出席者の下に「照会：」として残してください。"
+    ].join("\n")
+  }
+};
+
+/* 困りごと → 資源をさがす言葉。制度名ではなく、ふだん使う言い方だけ */
+var NEEDS=[
+  {k:"meal",nm:"食事",words:["配食","食事","弁当","会食","調理","栄養","惣菜","買い物","食材","宅配"]},
+  {k:"bath",nm:"入浴",words:["入浴","風呂","浴","清拭","通所","デイ","訪問介護","ヘルパー"]},
+  {k:"toilet",nm:"排泄",words:["排泄","トイレ","おむつ","失禁","夜間","訪問介護","ヘルパー","用具"]},
+  {k:"move",nm:"移動・外出",words:["移動","外出","送迎","移送","タクシー","付き添い","同行","福祉用具","車いす","手すり","歩行"]},
+  {k:"med",nm:"服薬・医療",words:["服薬","薬","訪問看護","薬局","医療","受診","リハビリ","看護"]},
+  {k:"watch",nm:"見守り・ひとりの時間",words:["見守り","安否","声かけ","緊急","通報","訪問","居場所","サロン","電話"]},
+  {k:"family",nm:"家族の負担",words:["家族","介護者","短期入所","ショート","レスパイト","家族会","相談","預か"]},
+  {k:"tie",nm:"人とのつながり",words:["サロン","通いの場","ボランティア","ふれあい","体操","カフェ","茶","交流","趣味","いきいき"]},
+  {k:"house",nm:"住まい・片づけ",words:["掃除","片づけ","ごみ","住宅改修","修繕","家事","洗濯","庭","雪"]},
+  {k:"ask",nm:"相談・手続き",words:["相談","包括","社協","民生","権利擁護","後見","窓口","支援センター","協議会"]}
+];
+var ASK_WHERE={
+  meal:"配食、会食・ふれあい給食、買い物の付き添い",
+  bath:"通所介護の入浴、訪問介護の入浴介助",
+  toilet:"夜間の訪問介護、福祉用具（ポータブルトイレ・手すり）",
+  move:"移動・外出の付き添い、送迎つきの通いの場、福祉用具",
+  med:"訪問看護、薬局の訪問、リハビリ",
+  watch:"見守り・声かけ、安否確認つきの配食、緊急通報",
+  family:"短期入所、家族の集まり、介護者の相談先",
+  tie:"サロン・通いの場、ボランティア、体操や趣味の集まり",
+  house:"家事の手伝い、ごみ出しの支援、住宅改修",
+  ask:"地域包括支援センター、市区町村の窓口、社会福祉協議会、民生委員"
+};
+
+/* ---------- state ---------- */
+var S=null;
+function blank(){
+  return {v:1,alias:"",date:today(),scene:SCENES[0],raw:"",form:"keika",draft:"",
+    drafts:[],res:[],plan:{goal:"",now:"",trouble:"",out:"",useRaw:false},
+    policy:{call:"",ng:"",must:""},filter:"all",check:{},needs:[]};
+}
+function today(){var d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());}
+function p2(n){return (n<10?"0":"")+n;}
+function load(){
+  try{var t=localStorage.getItem(LS);if(t){var o=JSON.parse(t);S=Object.assign(blank(),o);
+    S.plan=Object.assign(blank().plan,o.plan||{});S.policy=Object.assign(blank().policy,o.policy||{});
+    if(!Array.isArray(S.res))S.res=[];if(!Array.isArray(S.drafts))S.drafts=[];
+    if(!Array.isArray(S.needs))S.needs=[];if(!S.check||typeof S.check!=="object")S.check={};
+    return;}}catch(e){}
+  S=blank();
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+load();
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function kindName(k){for(var i=0;i<KINDS.length;i++)if(KINDS[i][0]===k)return KINDS[i][1];return "その他";}
+function costName(c){for(var i=0;i<COSTS.length;i++)if(COSTS[i][0]===c)return COSTS[i][1];return "未確認";}
+var toastT=null;
+function toast(msg){
+  var el=$("toast");el.textContent=msg;el.classList.remove("hide");
+  if(toastT)clearTimeout(toastT);toastT=setTimeout(function(){el.classList.add("hide");},4200);
+}
+function uid(){return Math.random().toString(36).slice(2,9);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+
+/* ---------- tabs ---------- */
+var tabBtns=document.querySelectorAll("nav.tabs button");
+for(var i=0;i<tabBtns.length;i++)tabBtns[i].addEventListener("click",function(){go(this.dataset.tab);});
+function go(t){
+  for(var i=0;i<tabBtns.length;i++)tabBtns[i].setAttribute("aria-selected",tabBtns[i].dataset.tab===t?"true":"false");
+  var ps=document.querySelectorAll("section.page");
+  for(var j=0;j<ps.length;j++)ps[j].classList.toggle("on",ps[j].id==="p-"+t);
+  if(t==="plan"){renderPlanRes();renderNeeds();}
+  if(t==="res")renderRes();
+  window.scrollTo(0,0);
+}
+
+/* ---------- 場面・様式 ---------- */
+(function(){
+  var sel=$("scene");
+  for(var i=0;i<SCENES.length;i++){var o=el("option",null,SCENES[i]);o.value=SCENES[i];sel.appendChild(o);}
+  sel.value=S.scene;
+  sel.addEventListener("change",function(){S.scene=sel.value;save();});
+})();
+(function(){
+  var box=$("formChips");
+  Object.keys(FORMS).forEach(function(k){
+    var b=el("button","chip",FORMS[k].nm);b.type="button";b.dataset.form=k;
+    b.addEventListener("click",function(){S.form=k;save();paintForms();});
+    box.appendChild(b);
+  });
+})();
+function paintForms(){
+  var bs=$("formChips").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i].dataset.form===S.form?"true":"false");
+  $("formAbout").textContent=FORMS[S.form].about;
+  renderChk();
+}
+
+/* ---------- 入力の保存 ---------- */
+function bind(id,get,set,after){
+  var e=$(id);e.value=get();
+  e.addEventListener("input",function(){set(e.value);save();if(after)after();});
+}
+bind("alias",function(){return S.alias;},function(v){S.alias=v;},checkAlias);
+bind("date",function(){return S.date;},function(v){S.date=v;});
+bind("raw",function(){return S.raw;},function(v){S.raw=v;},countRaw);
+bind("draft",function(){return S.draft;},function(v){S.draft=v;});
+bind("goal",function(){return S.plan.goal;},function(v){S.plan.goal=v;});
+bind("now",function(){return S.plan.now;},function(v){S.plan.now=v;});
+bind("trouble",function(){return S.plan.trouble;},function(v){S.plan.trouble=v;});
+bind("planOut",function(){return S.plan.out;},function(v){S.plan.out=v;});
+bind("pCall",function(){return S.policy.call;},function(v){S.policy.call=v;});
+bind("pNg",function(){return S.policy.ng;},function(v){S.policy.ng=v;});
+bind("pMust",function(){return S.policy.must;},function(v){S.policy.must=v;});
+$("useRaw").checked=!!S.plan.useRaw;
+$("useRaw").addEventListener("change",function(){S.plan.useRaw=this.checked;save();});
+
+function countRaw(){$("rawCount").textContent=(S.raw||"").length+"字";findNames();}
+$("clearRaw").addEventListener("click",function(){S.raw="";$("raw").value="";save();countRaw();});
+
+/* ---------- 名前らしきものの見張り ---------- */
+function checkAlias(){
+  var v=($("alias").value||"").trim(),w=$("aliasWarn");
+  var bad=/[一-鿿]{2,}\s*(様|さん|氏)?$/.test(v)&&v.replace(/[様さん氏\s]/g,"").length>=2;
+  if(bad){
+    w.className="note warn";
+    w.textContent="氏名に見えます。呼び名は整理番号（No.128）か頭文字（A様）にしてください。この道具は利用者の氏名を持たない作りです。";
+    w.classList.remove("hide");
+  }else w.classList.add("hide");
+}
+function findNames(){
+  var t=S.raw||"",hits={},m,re=/([一-鿿]{2,4})\s*(さん|様|氏)/g;
+  while((m=re.exec(t))!==null)hits[m[1]+m[2]]=1;
+  var keys=Object.keys(hits),e=$("nameHit");
+  if(!keys.length){e.classList.add("hide");return;}
+  e.className="note warn";e.textContent="";
+  e.appendChild(el("b",null,"名前らしい言い方が入っています："));
+  e.appendChild(document.createTextNode(keys.join("、")));
+  e.appendChild(document.createElement("br"));
+  e.appendChild(document.createTextNode("下の「名前の置き換え」で呼び名に直してください。事業所名・団体名ならそのままでかまいません。"));
+  e.classList.remove("hide");
+}
+
+/* ---------- 名前の置き換え（保存しない） ---------- */
+function addSwapRow(){
+  var wrap=el("div","row");wrap.style.gap="8px";
+  var i1=el("input","swapA");i1.type="text";i1.placeholder="実名（例：山田 花子）";i1.autocomplete="off";i1.style.flex="1 1 140px";
+  var i2=el("input","swapB");i2.type="text";i2.placeholder="呼び名（例：A様）";i2.autocomplete="off";i2.style.flex="1 1 100px";
+  var x=el("button","btn small","×");x.type="button";
+  x.addEventListener("click",function(){wrap.remove();});
+  wrap.appendChild(i1);wrap.appendChild(i2);wrap.appendChild(x);
+  $("swapRows").appendChild(wrap);
+}
+addSwapRow();addSwapRow();
+$("addSwap").addEventListener("click",addSwapRow);
+$("doSwap").addEventListener("click",function(){
+  var as=$("swapRows").querySelectorAll(".swapA"),bs=$("swapRows").querySelectorAll(".swapB");
+  var t=$("raw").value,n=0;
+  for(var i=0;i<as.length;i++){
+    var a=as[i].value.trim(),b=(bs[i].value||"").trim();
+    if(!a)continue;
+    if(!b){toast("「"+a+"」の呼び名が空です。");continue;}
+    var parts=t.split(a);
+    if(parts.length>1){n+=parts.length-1;t=parts.join(b);}
+    var a2=a.replace(/[\s　]/g,"");
+    if(a2!==a){var q=t.split(a2);if(q.length>1){n+=q.length-1;t=q.join(b);}}
+  }
+  $("raw").value=t;S.raw=t;save();countRaw();
+  toast(n?(n+"か所を置き換えました。"):"置き換えるところがありませんでした。");
+});
+
+/* ---------- ① 空の枠 ---------- */
+$("goFrame").addEventListener("click",function(){
+  var f=FORMS[S.form].frame();
+  var cur=$("draft").value;
+  if(cur.trim()){
+    S.draft=cur.replace(/\s+$/,"")+"\n\n―――\n"+f;
+    toast("いま書いてあるものの下に足しました。");
+  }else{S.draft=f;}
+  $("draft").value=S.draft;save();
+});
+
+/* ---------- ② 拾い出し ---------- */
+var PICK=[
+  {k:"say",nm:"本人・家族の言葉",
+   re:/[「『][^」』]{1,}[」』]|と(言|話|訴|こぼ|もらし)|とのこと|そうです|希望|したい|したくない|嫌|つらい|ありがたい/},
+  {k:"when",nm:"日付と約束ごと",
+   re:/\d+月\d+日|\d+\/\d+|[月火水木金土日]曜|今日|明日|明後日|昨日|今週|来週|再来週|今月|来月|次回|毎週|毎月|週\d|月\d|受診|予約|退院|入院|更新|期限|までに/},
+  {k:"hard",nm:"困りごと・できないこと",
+   re:/困|できな|できず|難し|不安|心配|つら|痛|転|ふらつ|間に合わ|忘れ|断|拒|疲れ|しんど|足りな|やめ|減|悪化|重く|負担|一人で|独りで|危な/}
+];
+function sentences(t){
+  var out=[],lines=String(t||"").split(/\n+/);
+  lines.forEach(function(ln){
+    var buf="";
+    for(var i=0;i<ln.length;i++){
+      buf+=ln.charAt(i);
+      if(ln.charAt(i)==="。"){if(buf.trim().length>1)out.push(buf.trim());buf="";}
+    }
+    if(buf.trim().length>1)out.push(buf.trim());
+  });
+  return out;
+}
+function doPick(){
+  var box=$("pickOut");box.textContent="";
+  var ss;
+  try{ss=sentences(S.raw);}
+  catch(e){ss=String(S.raw||"").split(/[。\n]+/).map(function(x){return x.trim();}).filter(function(x){return x.length>1;});}
+  if(!ss.length){$("pickMsg").textContent="";box.appendChild(el("p","none","話した内容が空です。"));return null;}
+  var got={},any=0;
+  PICK.forEach(function(p){
+    got[p.k]=ss.filter(function(s){return p.re.test(s);});
+    any+=got[p.k].length;
+  });
+  PICK.forEach(function(p){
+    var h=el("h4",null,p.nm+"（"+got[p.k].length+"）");
+    box.appendChild(h);
+    if(!got[p.k].length){box.appendChild(el("p","none","見つかりませんでした。"));return;}
+    var ul=document.createElement("ul");
+    got[p.k].forEach(function(s){ul.appendChild(el("li",null,s));});
+    box.appendChild(ul);
+  });
+  $("pickMsg").textContent=ss.length+"文から"+any+"件。";
+  return got;
+}
+var lastPick=null;
+$("goPick").addEventListener("click",function(){lastPick=doPick();});
+$("copyPick").addEventListener("click",function(){
+  if(!lastPick)lastPick=doPick();
+  if(!lastPick){toast("拾うものがありません。");return;}
+  var out=[];
+  PICK.forEach(function(p){
+    out.push("【"+p.nm+"】");
+    var a=lastPick[p.k];
+    if(!a.length)out.push("（なし）");else a.forEach(function(s){out.push("・"+s);});
+    out.push("");
+  });
+  copyText(out.join("\n"),"pickMsg");
+});
+
+/* ---------- ③ 書けたか確かめる ---------- */
+function renderChk(){
+  var list=$("chkList"),items=FORMS[S.form].chk,key=S.form;
+  if(!S.check[key])S.check[key]={};
+  list.textContent="";
+  var done=0;
+  items.forEach(function(txt,idx){
+    var li=document.createElement("li");
+    var cb=document.createElement("input");cb.type="checkbox";
+    cb.id="chk-"+key+"-"+idx;
+    cb.checked=!!S.check[key][idx];
+    if(cb.checked){li.className="done";done++;}
+    cb.addEventListener("change",function(){
+      S.check[key][idx]=cb.checked;save();renderChk();
+    });
+    var lb=document.createElement("label");lb.htmlFor=cb.id;lb.textContent=txt;
+    li.appendChild(cb);li.appendChild(lb);list.appendChild(li);
+  });
+  var c=$("chkCnt");
+  c.textContent=done+" / "+items.length;
+  c.className="cnt"+(done===items.length?" ok":"");
+}
+
+/* ---------- 資源 ---------- */
+(function(){
+  var k=$("nKind"),c=$("nCost");
+  KINDS.forEach(function(x){var o=el("option",null,x[1]);o.value=x[0];k.appendChild(o);});
+  COSTS.forEach(function(x){var o=el("option",null,x[1]);o.value=x[0];c.appendChild(o);});
+  c.value="unknown";
+  var f=$("resFilter");
+  [["all","すべて"]].concat(KINDS).forEach(function(x){
+    var b=el("button","chip",x[1]);b.type="button";b.dataset.k=x[0];
+    b.addEventListener("click",function(){S.filter=x[0];save();renderRes();});
+    f.appendChild(b);
+  });
+})();
+$("addRes").addEventListener("click",function(){
+  var nm=$("nName").value.trim();
+  if(!nm){toast("名前を入れてください。");return;}
+  S.res.push({id:uid(),name:nm,kind:$("nKind").value,area:$("nArea").value.trim(),
+    cost:$("nCost").value,note:$("nNote").value.trim(),use:true});
+  $("nName").value="";$("nArea").value="";$("nNote").value="";
+  save();renderRes();toast("足しました。");
+});
+function resRow(r,withDel){
+  var row=el("div","r");
+  var cb=document.createElement("input");cb.type="checkbox";cb.checked=r.use!==false;
+  cb.setAttribute("aria-label","案に使う");
+  cb.addEventListener("change",function(){r.use=cb.checked;save();});
+  if(!HAS_AI)row.style.gridTemplateColumns="minmax(0,1fr) auto";
+  var mid=document.createElement("div");
+  var nm=el("div","nm",r.name);
+  var kb=el("span","kind"+(r.kind==="informal"?" informal":""),kindName(r.kind));
+  nm.appendChild(document.createTextNode(" "));nm.appendChild(kb);
+  var bits=[];if(r.area)bits.push(r.area);bits.push("費用 "+costName(r.cost));if(r.note)bits.push(r.note);
+  var sub=el("div","sub",bits.join("　／　"));
+  mid.appendChild(nm);mid.appendChild(sub);
+  var acts=el("div","acts");
+  if(withDel){
+    var del=el("button","btn small","×");del.type="button";
+    var sure=el("button","btn small danger hide","本当に消す");sure.type="button";
+    del.addEventListener("click",function(){del.classList.add("hide");sure.classList.remove("hide");});
+    sure.addEventListener("click",function(){
+      S.res=S.res.filter(function(x){return x.id!==r.id;});save();renderRes();renderNeeds();toast("消しました。");
+    });
+    acts.appendChild(del);acts.appendChild(sure);
+  }
+  if(HAS_AI)row.appendChild(cb);
+  row.appendChild(mid);row.appendChild(acts);
+  return row;
+}
+function renderRes(){
+  var box=$("resList"),fs=$("resFilter").querySelectorAll("button");
+  for(var i=0;i<fs.length;i++)fs[i].setAttribute("aria-pressed",fs[i].dataset.k===S.filter?"true":"false");
+  $("resCount").textContent=S.res.length?("全"+S.res.length+"件"):"";
+  var list=S.res.filter(function(r){return S.filter==="all"||r.kind===S.filter;});
+  box.textContent="";
+  if(!list.length){box.appendChild(el("p","muted","まだありません。左から貼り込むか、1件ずつ足してください。"));return;}
+  var d=el("div","res");
+  list.forEach(function(r){d.appendChild(resRow(r,true));});
+  box.appendChild(d);
+}
+function renderPlanRes(){
+  var box=$("planRes");box.textContent="";
+  if(!S.res.length){box.appendChild(el("p","muted","登録がありません。「地域の資源」で貼り込むと、名前を挙げた案になります。"));return;}
+  var d=el("div","res");
+  S.res.forEach(function(r){d.appendChild(resRow(r,false));});
+  box.appendChild(d);
+}
+$("allRes").addEventListener("click",function(){S.res.forEach(function(r){r.use=true;});save();renderPlanRes();});
+$("noRes").addEventListener("click",function(){S.res.forEach(function(r){r.use=false;});save();renderPlanRes();});
+
+/* ---------- ④ 困りごとからしぼる ---------- */
+(function(){
+  var box=$("needChips");
+  NEEDS.forEach(function(n){
+    var b=el("button","chip",n.nm);b.type="button";b.dataset.need=n.k;
+    b.addEventListener("click",function(){
+      var i=S.needs.indexOf(n.k);
+      if(i<0)S.needs.push(n.k);else S.needs.splice(i,1);
+      save();renderNeeds();
+    });
+    box.appendChild(b);
+  });
+})();
+function matchRes(n){
+  return S.res.filter(function(r){
+    var hay=(r.name||"")+" "+(r.note||"")+" "+kindName(r.kind)+" "+(r.area||"");
+    for(var i=0;i<n.words.length;i++)if(hay.indexOf(n.words[i])>=0)return true;
+    return false;
+  });
+}
+function renderNeeds(){
+  var bs=$("needChips").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",S.needs.indexOf(bs[i].dataset.need)>=0?"true":"false");
+  var box=$("needOut");box.textContent="";
+  if(!S.needs.length){
+    box.appendChild(el("p","muted","左で困りごとを選ぶと、ここに出ます。"));
+    return;
+  }
+  if(!S.res.length){
+    var w=el("div","note warn");
+    w.appendChild(el("b",null,"資源の登録がありません。"));
+    w.appendChild(document.createTextNode("「地域の資源」で貼り込むか、1件ずつ足してください。下は、選んだ困りごとについて確かめるとよい種別です。"));
+    box.appendChild(w);
+  }
+  NEEDS.forEach(function(n){
+    if(S.needs.indexOf(n.k)<0)return;
+    var hit=matchRes(n);
+    var h=el("h3",null,n.nm+"　"+(hit.length?hit.length+"件":"登録に見あたりません"));
+    h.style.fontFamily="var(--disp)";h.style.fontSize="14px";h.style.color="var(--accent)";
+    box.appendChild(h);
+    if(hit.length){
+      var info=hit.filter(function(r){return r.kind==="informal";});
+      var oth=hit.filter(function(r){return r.kind!=="informal";});
+      if(info.length){
+        box.appendChild(el("p","muted","インフォーマル"));
+        var d1=el("div","res");info.forEach(function(r){d1.appendChild(resRow(r,false));});box.appendChild(d1);
+      }
+      if(oth.length){
+        box.appendChild(el("p","muted","そのほか"));
+        var d2=el("div","res");oth.forEach(function(r){d2.appendChild(resRow(r,false));});box.appendChild(d2);
+      }
+      if(!info.length){
+        var m=el("div","note");
+        m.appendChild(el("b",null,"インフォーマルの登録がありません。"));
+        m.appendChild(document.createTextNode("地域包括支援センターや市区町村の窓口に、"+ASK_WHERE[n.k]+"　があるか確かめてみてください。"));
+        box.appendChild(m);
+      }
+    }else{
+      var e2=el("div","note");
+      e2.appendChild(document.createTextNode("確かめるとよい種別："+ASK_WHERE[n.k]+"。確かめ先は地域包括支援センター、市区町村の窓口、社会福祉協議会など。"));
+      box.appendChild(e2);
+    }
+  });
+  box.appendChild(el("p","muted","出ているのは登録した資源だけです。費用と条件は登録したときのままなので、使う前に確かめてください。"));
+}
+
+/* ---------- 取り込み ---------- */
+function mapKind(v){
+  var s=String(v==null?"":v);
+  if(/インフォ|informal|infml/i.test(s))return "informal";
+  if(/保険外|公的|kogai|public/i.test(s))return "kogai";
+  if(/介護保険|kaigo|insur/i.test(s))return "kaigo";
+  if(/医療|iryo|medic/i.test(s))return "iryo";
+  if(/相談|窓口|soudan|madoguchi/i.test(s))return "soudan";
+  for(var i=0;i<KINDS.length;i++)if(KINDS[i][0]===s)return KINDS[i][0];
+  return "other";
+}
+function mapCost(v){
+  var s=String(v==null?"":v);
+  if(/無料|free/i.test(s))return "free";
+  if(/一部|part/i.test(s))return "part";
+  if(/全額|all|自費/i.test(s))return "all";
+  return "unknown";
+}
+function findArr(o,depth){
+  if(depth>4||!o||typeof o!=="object")return null;
+  if(Array.isArray(o))return (o.length&&typeof o[0]==="object")?o:null;
+  var keys=["res","resources","shigen","list","items","社会資源"];
+  for(var i=0;i<keys.length;i++)if(Array.isArray(o[keys[i]])&&o[keys[i]].length&&typeof o[keys[i]][0]==="object")return o[keys[i]];
+  for(var k in o)if(Object.prototype.hasOwnProperty.call(o,k)){var r=findArr(o[k],depth+1);if(r)return r;}
+  return null;
+}
+function pickName(o){
+  var names=["name","名前","事業所名","title","nm"];
+  for(var i=0;i<names.length;i++)if(o[names[i]])return String(o[names[i]]);
+  return "";
+}
+$("doImport").addEventListener("click",function(){
+  var t=$("resIn").value.trim(),msg=$("impMsg"),got=[],skipped=0;
+  msg.classList.remove("hide");
+  if(!t){msg.className="note warn";msg.textContent="貼られていません。";return;}
+  if(t.charAt(0)==="{"||t.charAt(0)==="["){
+    var arr=null;
+    try{arr=findArr(JSON.parse(t),0);}
+    catch(e){msg.className="note crit";msg.textContent="JSONとして読めませんでした（"+e.message+"）。行で書いた形でも読めます。";return;}
+    if(!arr){msg.className="note crit";msg.textContent="資源の一覧が見つかりませんでした。res という名前の配列を探しています。";return;}
+    arr.forEach(function(o){
+      var nm=pickName(o);if(!nm){skipped++;return;}
+      var note=String(o.note||o.メモ||o.備考||"");
+      if(o.cat)note=(note?note+"／":"")+String(o.cat);
+      got.push({id:uid(),name:nm,kind:mapKind(o.kind||o.種別||""),
+        area:String(o.area||o.範囲||o.地区||""),cost:mapCost(o.cost||o.費用||""),note:note,use:true});
+    });
+  }else{
+    t.split(/\r?\n/).forEach(function(line){
+      line=line.trim();if(!line)return;
+      if(/^(名前|名称)\s*[／\/,、\t]/.test(line))return;
+      var f=line.split(/\t|／|\/|、|,/).map(function(x){return x.trim();});
+      if(!f[0]){skipped++;return;}
+      got.push({id:uid(),name:f[0],kind:mapKind(f[1]||""),area:f[2]||"",cost:mapCost(f[3]||""),
+        note:f.slice(4).join("／"),use:true});
+    });
+  }
+  if(!got.length){msg.className="note crit";msg.textContent="1件も読めませんでした。名前／種別／範囲／費用／メモ の順で、1行に1件書いてください。";return;}
+  var added=0,dup=0;
+  got.forEach(function(g){
+    for(var i=0;i<S.res.length;i++)if(S.res[i].name===g.name){dup++;return;}
+    S.res.push(g);added++;
+  });
+  save();renderRes();renderNeeds();
+  msg.className="note";
+  msg.textContent=added+"件を足しました。"+(dup?("　同じ名前が既にあった "+dup+"件は飛ばしました。"):"")+
+    (skipped?("　名前が読めなかった "+skipped+"件は飛ばしました。"):"")+
+    "　種別・費用は言葉から当てはめています。ちがうものは一覧で直してください。条件の欄（可・条件つき・不可）は、項目の呼び名が分からないので取り込んでいません。";
+  $("resIn").value="";
+});
+$("doExport").addEventListener("click",function(){
+  $("resIn").value=JSON.stringify({koeRes:1,res:S.res},null,1);
+  toast("書き出しました。ここをコピーしてお使いください。");
+});
+
+/* ---------- 書き出し・貼り戻し・消す ---------- */
+$("expAll").addEventListener("click",function(){
+  $("allBox").value=JSON.stringify({koe:1,data:S},null,1);
+  toast("書き出しました。ここをコピーして、移したい端末で貼り戻してください。");
+});
+$("impAllBtn").addEventListener("click",function(){
+  var t=$("allBox").value.trim();if(!t){toast("貼られていません。");return;}
+  try{
+    var o=JSON.parse(t),d=(o&&o.data)?o.data:o;
+    if(!d||typeof d!=="object"){toast("読めませんでした。");return;}
+    S=Object.assign(blank(),d);
+    S.plan=Object.assign(blank().plan,d.plan||{});S.policy=Object.assign(blank().policy,d.policy||{});
+    if(!Array.isArray(S.res))S.res=[];if(!Array.isArray(S.drafts))S.drafts=[];
+    if(!Array.isArray(S.needs))S.needs=[];if(!S.check||typeof S.check!=="object")S.check={};
+    save();location.reload();
+  }catch(e){toast("JSONとして読めませんでした。");}
+});
+$("wipe1").addEventListener("click",function(){$("wipe1").classList.add("hide");$("wipe2").classList.remove("hide");});
+$("wipe2").addEventListener("click",function(){
+  try{localStorage.removeItem(LS);}catch(e){}
+  S=blank();save();location.reload();
+});
+
+/* ---------- 下書きの控え ---------- */
+$("saveDraft").addEventListener("click",function(){
+  var tx=$("draft").value.trim();
+  if(!tx){toast("下書きが空です。");return;}
+  S.drafts.unshift({id:uid(),at:new Date().toLocaleString("ja-JP"),form:FORMS[S.form].nm,
+    alias:S.alias||"（呼び名なし）",text:tx});
+  if(S.drafts.length>20)S.drafts.length=20;
+  save();renderDrafts();toast("残しました。20件まで持ちます。");
+});
+function renderDrafts(){
+  var box=$("draftList");box.textContent="";
+  if(!S.drafts.length){
+    box.appendChild(el("p","muted","まだありません。「残しておく」を押すとここに溜まります（20件まで、この端末の中だけ）。"));return;
+  }
+  var d=el("div","res");
+  S.drafts.forEach(function(x){
+    var row=el("div","r");row.style.gridTemplateColumns="minmax(0,1fr) auto";
+    var mid=document.createElement("div");
+    mid.appendChild(el("div","nm",x.alias+"　"+x.form));
+    mid.appendChild(el("div","sub",x.at+"　"+x.text.slice(0,42).replace(/\n/g," ")+"…"));
+    var acts=el("div","acts");
+    var op=el("button","btn small","開く");op.type="button";
+    op.addEventListener("click",function(){
+      S.draft=x.text;$("draft").value=x.text;save();window.scrollTo(0,0);toast("下書きの欄に出しました。");
+    });
+    var del=el("button","btn small","×");del.type="button";
+    var sure=el("button","btn small danger hide","消す");sure.type="button";
+    del.addEventListener("click",function(){del.classList.add("hide");sure.classList.remove("hide");});
+    sure.addEventListener("click",function(){
+      S.drafts=S.drafts.filter(function(y){return y.id!==x.id;});save();renderDrafts();
+    });
+    acts.appendChild(op);acts.appendChild(del);acts.appendChild(sure);
+    row.appendChild(mid);row.appendChild(acts);
+    d.appendChild(row);
+  });
+  box.appendChild(d);
+}
+
+/* ---------- コピー ---------- */
+function copyText(t,msgId){
+  if(!t.trim()){toast("空です。");return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){
+      $(msgId).textContent="コピーしました。";
+      setTimeout(function(){$(msgId).textContent="";},3000);
+    },function(){toast("コピーできませんでした。手で選んでコピーしてください。");});
+  }else toast("この画面ではコピーボタンが使えません。手で選んでコピーしてください。");
+}
+function copyFrom(id,msgId){
+  var e=$(id),t=e.value;
+  if(!t.trim()){toast("空です。");return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){
+      $(msgId).textContent="コピーしました。";
+      setTimeout(function(){$(msgId).textContent="";},3000);
+    },function(){e.focus();e.select();$(msgId).textContent="選びました。Ctrl+C（Macは⌘+C）を押してください。";});
+  }else{e.focus();e.select();$(msgId).textContent="選びました。Ctrl+C（Macは⌘+C）を押してください。";}
+}
+$("copyDraft").addEventListener("click",function(){copyFrom("draft","copyMsg");});
+$("copyPlan").addEventListener("click",function(){copyFrom("planOut","copyMsg2");});
+
+/* ---------- ここからAI。window.claude が無ければ一切動かない ---------- */
+var SAMPLE=null,DICT=null,dictOk=true;
+var dictTarget=null,dictBase="",dictFinal="",dictOn=false;
+function initAI(){
+  window.claude.use("sample").then(function(s){SAMPLE=s;},function(){});
+  window.claude.use("dictation").then(function(d){
+    if(!d)return;DICT=d;
+    $("micMake").classList.remove("hide");$("micPlan").classList.remove("hide");
+    d.onState(function(e){paintMic(e&&e.state==="listening");});
+    d.onPartial(function(e){putDict(dictBase+dictFinal+(dictFinal?" ":"")+(e.text||""));});
+    d.onFinal(function(e){dictFinal+=(dictFinal?" ":"")+(e.text||"");putDict(dictBase+dictFinal);});
+  },function(){});
+}
+if(HAS_AI)initAI();else{setTimeout(aiLater,1500);setTimeout(aiLater,6000);}
+function putDict(t){
+  if(!dictTarget)return;
+  var e=$(dictTarget);e.value=t;
+  if(dictTarget==="raw"){S.raw=t;countRaw();}
+  else if(dictTarget==="trouble")S.plan.trouble=t;
+  save();
+}
+function paintMic(on){
+  dictOn=!!on;
+  ["micMake","micPlan"].forEach(function(id){
+    var b=$(id);if(!b)return;
+    var mine=on&&b.dataset.mic===dictTarget;
+    b.classList.toggle("on",!!mine);
+    b.querySelector(".lab").textContent=mine?"聞いています（押すと止める）":"話して入れる";
+  });
+}
+function micClick(ev){
+  var b=ev.currentTarget;
+  if(!DICT||!dictOk)return;
+  if(dictOn){DICT.stop().then(function(){paintMic(false);},function(){paintMic(false);});return;}
+  dictTarget=b.dataset.mic;
+  var e=$(dictTarget);
+  dictBase=e.value?e.value.replace(/\s+$/,"")+"\n":"";
+  dictFinal="";
+  DICT.start().catch(function(err){
+    if(err&&err.code==="not_granted"){
+      dictOk=false;$("micMake").classList.add("hide");$("micPlan").classList.add("hide");
+      toast("マイクを使わない設定になりました。文字起こしを貼ってお使いください。");
+    }else toast("聞き取りを始められませんでした。もう一度押すか、文字起こしを貼ってください。");
+    paintMic(false);
+  });
+}
+$("micMake").addEventListener("click",micClick);
+$("micPlan").addEventListener("click",micClick);
+
+function rules(){
+  var p=S.policy,a=[];
+  a.push("【必ず守ること】");
+  a.push("・材料に出ていないことは書かない。足りないところは【要確認：なにを確かめるか】と書いて空けておく。推測で埋めない。");
+  a.push("・事業所名・施設名・団体名・自治体名・制度名・加算名を作らない。材料に出てきた名前はそのまま使ってよいが、出ていない名前を足さない。名前が要るところはサービスの種別で書く（例：通所介護、訪問介護、配食、サロン）。");
+  a.push("・単位数、自己負担額、区分支給限度基準額などの金額・点数は書かない。");
+  a.push("・利用者の氏名・住所・電話番号は書かない。呼び名はそのまま使う。");
+  a.push("・言い換えて要約しすぎない。本人・家族の言葉はできるだけそのまま残す。");
+  if(p.call)a.push("・利用者の書き表し方："+p.call);
+  if(p.ng)a.push("・使わない言葉："+p.ng);
+  if(p.must)a.push("・この事業所で必ず守ること："+p.must);
+  a.push("・説明や前置きを付けず、下書きの本文だけを返す。");
+  return a.join("\n");
+}
+var ctrl=null;
+function ask(prompt,outId,btn,stopBtn,done){
+  if(!SAMPLE){toast("この画面ではClaudeに繋がっていません。少し待ってからもう一度押してください。");return;}
+  var out=$(outId),lab=btn.textContent;
+  btn.disabled=true;btn.textContent="考えています…";
+  stopBtn.classList.remove("hide");
+  ctrl=new AbortController();
+  out.value="考えています…";
+  SAMPLE(prompt,{signal:ctrl.signal,modelTier:"default",onText:function(e){
+    var t=(e&&e.text)?e.text:"";
+    out.value=(t==="Thinking..."?"考えています…":t);
+  }}).then(function(r){out.value=r.text;done(r.text);},function(err){
+    var c=err&&err.code;
+    if(c==="aborted"||(err&&err.name==="AbortError"))out.value=(err&&err.text)||"";
+    else if(c==="not_granted"){out.value="";toast("Claudeを使う許可が下りていません。もう一度押して、出てきた確認を読んで許可してください。");}
+    else if(c==="rate_limited"){out.value="";toast("いまは混み合っています。少し時間をおいてからもう一度押してください。");}
+    else{out.value=(err&&err.text)||"";toast("作れませんでした。"+((err&&err.message)||""));}
+  }).then(function(){
+    btn.disabled=false;btn.textContent=lab;stopBtn.classList.add("hide");ctrl=null;
+  });
+}
+$("stopDraft").addEventListener("click",function(){if(ctrl)ctrl.abort();});
+$("stopPlan").addEventListener("click",function(){if(ctrl)ctrl.abort();});
+
+$("goDraft").addEventListener("click",function(){
+  if(!(S.raw||"").trim()){toast("話した内容が空です。声で入れるか、文字起こしを貼ってください。");return;}
+  var p=[
+    "あなたは居宅介護支援事業所の主任介護支援専門員です。担当者が訪問の帰りに話した内容を、記録の下書きに整えます。",
+    "",FORMS[S.form].ask,"",rules(),"",
+    "【材料】",
+    "呼び名："+(S.alias||"（なし）"),
+    "日付："+(S.date||"（なし）"),
+    "場面："+(S.scene||"（なし）"),
+    "",S.raw||""
+  ].join("\n");
+  ask(p,"draft",$("goDraft"),$("stopDraft"),function(t){S.draft=t;save();});
+});
+
+$("goPlan").addEventListener("click",function(){
+  var g=($("goal").value||"").trim(),tr=($("trouble").value||"").trim();
+  if(!g&&!tr){toast("望む暮らしか、困りごとのどちらかは入れてください。");return;}
+  var lines=S.res.filter(function(r){return r.use!==false;}).map(function(r){
+    var b=[r.name,kindName(r.kind)];
+    if(r.area)b.push("範囲 "+r.area);
+    b.push("費用 "+costName(r.cost));
+    if(r.note)b.push(r.note);
+    return "・"+b.join("／");
+  });
+  var p=[
+    "あなたは居宅介護支援事業所の主任介護支援専門員です。担当者が、ある方の暮らしを支えるサービスの組み合わせを考えています。助言してください。",
+    "",
+    "【出す形】",
+    "組み合わせの案を2つか3つ。案ごとに次の見出しで書きます。",
+    "■案1：（ひとことで言うと何をねらう案か）",
+    "　ねらい：目標のどこに効くか",
+    "　介護保険のサービス：種別で（登録のある事業所名は挙げてよい）",
+    "　保険外・インフォーマル：近隣・家族・ボランティア・配食・サロン・自治体の独自事業など",
+    "　誰が何をするか：本人／家族／サービス／近隣に分けて",
+    "　確かめること：やってみる前に確かめる必要があること",
+    "　心配なところ：この案の弱いところ",
+    "最後に【インフォーマルについて】を置き、下の一覧から使えそうなものと、一覧に無くて地域包括支援センターや市区町村に確かめるとよい種別を分けて書いてください。",
+    "",
+    "【この助言のきまり】",
+    "・案はすべて、本人の望む暮らしに向かうものにする。担当者が書いた目標を言い換えない。",
+    "・インフォーマルを必ず一度は検討する。ふさわしいものが無いなら「無い」と理由を書く。",
+    "・下の「使ってよい名前」に無い事業所名・団体名・自治体名・制度名・加算名は書かない。名前の代わりに種別で書き、「地域包括支援センターに確かめる」などの確かめ先を添える。",
+    "・単位数・自己負担額・区分支給限度基準額の数字は出さない。限度額に収まるかは計算していない、と最後に一行そえる。",
+    "・本人や家族を評価しない。できないことの原因を人のせいにしない。",
+    "・材料に無いことを事実として書かない。思いつきは「確かめること」に回す。",
+    (S.policy.call?"・利用者の書き表し方："+S.policy.call:""),
+    (S.policy.ng?"・使わない言葉："+S.policy.ng:""),
+    (S.policy.must?"・この事業所で必ず守ること："+S.policy.must:""),
+    "",
+    "【使ってよい名前（この事業所が登録した地域の資源）】",
+    (lines.length?lines.join("\n"):"（登録なし。名前は一切書かず、種別と確かめ先だけで書いてください）"),
+    "",
+    "【材料】",
+    "呼び名："+(S.alias||"（なし）"),
+    "本人の望む暮らし・目標："+(g||"（記入なし）"),
+    "いま使っているもの："+(($("now").value||"").trim()||"（記入なし）"),
+    "うまくいっていないこと・困りごと："+(tr||"（記入なし）"),
+    (S.plan.useRaw&&(S.raw||"").trim()?"\n【訪問で話した内容】\n"+S.raw:"")
+  ].filter(function(x){return x!=="";}).join("\n");
+  ask(p,"planOut",$("goPlan"),$("stopPlan"),function(t){S.plan.out=t;save();});
+});
+
+/* ---------- 最初の描画 ---------- */
+paintForms();
+countRaw();
+checkAlias();
+renderRes();
+renderDrafts();
+renderPlanRes();
+renderNeeds();
+})();
+</script>
+</body>
+</html>
