@@ -427,7 +427,7 @@ body:not(.noai) .noai-only{display:none !important}
       <label class="fld">メモ・条件<input type="text" id="nNote" placeholder="例：第2・第4水曜の午後、送迎なし、要介護でも可"></label>
       <p class="muted" style="margin:0">メモに「配食」「入浴」「送迎」「見守り」などの言葉を入れておくと、困りごとからの絞り込みで見つかりやすくなります。</p>
       <div class="row"><button class="btn main" id="addRes">足す</button></div>
-      <p class="muted kaigo-link hide" style="margin:0"><b>介護保険の指定事業所（訪問介護・通所介護・訪問看護など）は、上の「介護サービス」から探して入れられます。</b>東京都ぜんぶと大阪市（24区）が入っています。</p>
+      <p class="muted kaigo-link hide" style="margin:0"><b>介護保険の指定事業所（訪問介護・通所介護・訪問看護など）は、上の「介護サービス」から探して入れられます。</b>全国ぜんぶ、1,887市区町村が入っています。</p>
       <p class="muted" style="margin:0">何を入れればよいか迷ったら、<b>直近の担当者会議で名前が出た先</b>から入れていくのが早いです。介護保険のサービスだけでなく、近所のサロン・配食・ボランティア・民生委員なども入れてください。そちらのほうが、この道具では役に立ちます。</p>
       <hr class="hr">
       <div id="areaBox" class="hide">
@@ -468,8 +468,9 @@ body:not(.noai) .noai-only{display:none !important}
   <div class="grid2">
     <div class="card">
       <h2>介護サービスを探す</h2>
-      <p class="muted" style="margin:0">東京都と大阪市の指定事業所を、厚生労働省が出している公表データから引いています（<b id="kAsof">—</b>）。市区町村を選んで読み込み、種類と名前でしぼってください。</p>
+      <p class="muted" style="margin:0">全国の指定事業所を、厚生労働省が出している公表データから引いています（<b id="kAsof">—</b>）。都道府県と市区町村を選んで読み込み、種類と名前でしぼってください。</p>
       <div class="row">
+        <label class="fld" style="flex:1 1 150px">都道府県<select id="kPref"></select></label>
         <label class="fld grow">市区町村<select id="kCity"></select></label>
         <button class="btn main" id="kGo">読み込む</button>
       </div>
@@ -536,7 +537,7 @@ body:not(.noai) .noai-only{display:none !important}
         <dt>枠</dt><dd>様式の見出しと項目を空で出す。何を書く欄かで迷わなくなります。</dd>
         <dt>拾う</dt><dd>入れた文から「本人・家族の言葉」「日付と約束ごと」「困りごと」を仕分けて並べる。言葉さがしなので取りこぼします。</dd>
         <dt>確かめ</dt><dd>様式ごとに、書けたかどうかを一つずつ確かめる。</dd>
-        <dt>探す</dt><dd class="kaigo-link hide">東京都と大阪市の介護サービス（指定事業所）を、厚生労働省の公表データから市区町村と種類で引く。使う先だけを一覧に入れる。</dd>
+        <dt>探す</dt><dd class="kaigo-link hide">全国の介護サービス（指定事業所）を、厚生労働省の公表データから市区町村と種類で引く。使う先だけを一覧に入れる。</dd>
         <dt>しぼる</dt><dd>困りごとを選ぶと、登録した資源の中から合いそうなものを出す。インフォーマルは別枠で見せます。</dd>
         <dt>台帳</dt><dd>地域の資源の追加・貼り込み・書き出し。名前の置き換え。下書きの控え（20件）。</dd>
       </dl>
@@ -764,7 +765,7 @@ var S=null;
 function blank(){
   return {v:1,alias:"",date:today(),scene:SCENES[0],raw:"",form:"keika",draft:"",
     drafts:[],res:[],plan:{goal:"",now:"",trouble:"",out:"",useRaw:false},
-    policy:{call:"",ng:"",must:""},filter:"all",check:{},needs:[]};
+    policy:{call:"",ng:"",must:""},filter:"all",check:{},needs:[],kpref:"",kcity:""};
 }
 function today(){var d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());}
 function p2(n){return (n<10?"0":"")+n;}
@@ -1081,27 +1082,43 @@ var KD={idx:null,rows:[],city:"",svc:"all",q:"",lim:60};
 (function(){
   if(!window.fetch)return;
   fetch("kaigo/index.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
-    if(!d||!((d.areas&&d.areas.length)||(d.cities&&d.cities.length)))return;
+    if(!d||!d.areas||!d.areas.length)return;
     KD.idx=d;
-    var sel=$("kCity");
-    var ars=d.areas||[{nm:"",cities:d.cities||[]}];
-    ars.forEach(function(a){
-      if(!a.cities||!a.cities.length)return;
-      var g=sel;
-      if(a.nm){g=document.createElement("optgroup");g.label=a.nm;}
-      a.cities.forEach(function(c){
-        var o=el("option",null,c.nm+"（"+c.n+"件）");o.value=c.k;g.appendChild(o);
-      });
-      if(a.nm)sel.appendChild(g);
+    var ps=$("kPref");
+    d.areas.forEach(function(a){
+      var o=el("option",null,a.nm+"（"+a.n+"件）");o.value=a.k;ps.appendChild(o);
+    });
+    ps.addEventListener("change",function(){
+      S.kpref=ps.value;S.kcity="";save();fillCities(ps.value,"");
     });
     $("kAsof").textContent=d.asof;
     $("tabKaigo").classList.remove("hide");
     var ls=document.querySelectorAll(".kaigo-link");
     for(var i=0;i<ls.length;i++)ls[i].classList.remove("hide");
+    if(S.kpref)ps.value=S.kpref;
+    if(!ps.value)ps.value=d.areas[0].k;
+    fillCities(ps.value,S.kcity||"");
   })["catch"](function(){});
 })();
+function fillCities(k,want){
+  var sel=$("kCity");sel.textContent="";
+  sel.appendChild(el("option",null,"読み込んでいます…"));
+  fetch("kaigo/pref-"+k+".json").then(function(r){return r.ok?r.json():null;}).then(function(d){
+    sel.textContent="";
+    if(!d||!d.cities||!d.cities.length){sel.appendChild(el("option",null,"（ありません）"));return;}
+    d.cities.forEach(function(c){
+      var o=el("option",null,c.nm+"（"+c.n+"件）");o.value=c.k;sel.appendChild(o);
+    });
+    if(want)sel.value=want;
+    if(!sel.value)sel.value=d.cities[0].k;
+  })["catch"](function(){
+    sel.textContent="";sel.appendChild(el("option",null,"読み込めませんでした"));
+  });
+}
 $("kGo").addEventListener("click",function(){
   var k=$("kCity").value,msg=$("kMsg");
+  if(!k||k.indexOf("。")>=0)return;
+  S.kpref=$("kPref").value;S.kcity=k;save();
   msg.classList.remove("hide");msg.className="note";msg.textContent="読み込んでいます…";
   fetch("kaigo/"+k+".json").then(function(r){
     if(!r.ok)throw new Error("見つかりません");return r.json();

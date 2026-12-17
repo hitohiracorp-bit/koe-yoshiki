@@ -34,18 +34,22 @@ KINDS = [
 # 定員の欄に意味があるのはこの種別だけ（訪問系にも値が入っているので出さない）
 CAP_OK = {"150", "155", "160", "780", "720", "210", "220", "551", "730", "770"}
 
-# 同梱する地域。都道府県まるごとなら pick を None に、一部だけなら市区町村名を見る関数を書く。
-# label は画面の市区町村欄でまとまりの見出しになる。
-TARGETS = [
-    {"pref": "東京都", "label": "東京都", "pick": None},
-    {"pref": "大阪府", "label": "大阪市", "pick": lambda city: city.startswith("大阪市")},
-]
-SCOPE = "＋".join(t["label"] for t in TARGETS)
-PREFS = set(t["pref"] for t in TARGETS)
+# 同梱する地域。None なら全国（都道府県ごとにまとまる）。
+# 絞るときは下のように書く。都道府県まるごとなら pick を None に、
+# 一部の市区町村だけなら市区町村名を見る関数を書く。label は画面の見出しになる。
+#   TARGETS = [
+#       {"pref": "東京都", "label": "東京都", "pick": None},
+#       {"pref": "大阪府", "label": "大阪市", "pick": lambda city: city.startswith("大阪市")},
+#   ]
+TARGETS = None
+SCOPE = "全国" if TARGETS is None else "＋".join(t["label"] for t in TARGETS)
+PREFS = None if TARGETS is None else set(t["pref"] for t in TARGETS)
 
 
 def area_of(pref, city):
     """その事業所をどのまとまりに入れるか。対象外なら None。"""
+    if TARGETS is None:
+        return pref
     for t in TARGETS:
         if t["pref"] != pref:
             continue
@@ -125,7 +129,9 @@ def main():
             rd = csv.reader(f)
             next(rd, None)
             for row in rd:
-                if len(row) < 20 or row[2] not in PREFS:
+                if len(row) < 20:
+                    continue
+                if PREFS is not None and row[2] not in PREFS:
                     continue
                 city = row[3].strip()
                 area = area_of(row[2], city)
@@ -162,7 +168,10 @@ def main():
     for f in os.listdir(OUT):
         if re.match(r"^\d{5}\.json$", f):
             os.remove(os.path.join(OUT, f))
-    byarea = collections.OrderedDict((t["label"], []) for t in TARGETS)
+    byarea = collections.OrderedDict()
+    if TARGETS is not None:
+        for t in TARGETS:
+            byarea[t["label"]] = []
     total, ncity = 0, 0
     for jis in sorted(out):
         v = out[jis]
@@ -171,14 +180,27 @@ def main():
                    "asof": asof, "src": TOP, "res": v},
                   io.open(os.path.join(OUT, jis + ".json"), "w", encoding="utf-8"),
                   ensure_ascii=False, separators=(",", ":"))
-        byarea[grp[jis]].append({"k": jis, "nm": nm[jis], "n": len(v)})
+        byarea.setdefault(grp[jis], []).append({"k": jis, "nm": nm[jis], "n": len(v)})
         total += len(v)
         ncity += 1
     areas = [{"nm": k, "cities": v} for k, v in byarea.items() if v]
-    for a in areas:
-        print("  ", a["nm"], len(a["cities"]), "市区町村",
-              sum(c["n"] for c in a["cities"]), "件")
-    idx = {"areas": areas, "scope": SCOPE, "got": today, "asof": asof, "ts": newest_ts, "src": TOP,
+    if TARGETS is None:  # 全国は都道府県コード順
+        areas.sort(key=lambda a: min(c["k"] for c in a["cities"]))
+    # 索引は二段。index.json はまとまりの一覧だけ（軽い）、
+    # 市区町村の一覧は選ばれたまとまりのぶんだけ pref-<キー>.json から読む。
+    for f in os.listdir(OUT):
+        if f.startswith("pref-") and f.endswith(".json"):
+            os.remove(os.path.join(OUT, f))
+    heads = []
+    for i, a in enumerate(areas):
+        n = sum(c["n"] for c in a["cities"])
+        print("  ", a["nm"], len(a["cities"]), "市区町村", n, "件")
+        key = min(c["k"] for c in a["cities"])[:2] if TARGETS is None else str(i)
+        json.dump({"nm": a["nm"], "cities": a["cities"]},
+                  io.open(os.path.join(OUT, "pref-" + key + ".json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, separators=(",", ":"))
+        heads.append({"k": key, "nm": a["nm"], "c": len(a["cities"]), "n": n})
+    idx = {"areas": heads, "scope": SCOPE, "got": today, "asof": asof, "ts": newest_ts, "src": TOP,
            "note": "厚生労働省『介護サービス情報公表システム』のオープンデータから、居宅で使うサービス19種別を抜き出したもの。年2回（6月末・12月末時点）更新。",
            "svc": [[c, l] for c, l in KINDS]}
     json.dump(idx, io.open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
