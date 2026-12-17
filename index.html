@@ -324,16 +324,8 @@ body:not(.noai) .noai-only{display:none !important}
 <section class="page" id="p-res">
   <div class="grid2">
     <div class="card">
-      <h2>貼り込む</h2>
-      <p class="muted" style="margin:0">「居宅の管理ボード」の設定から書き出したJSON、記録アシスタントの資源一覧、あるいは行ごとの文のどれでも読み込めます。行で書くときは <b>名前／種別／範囲／費用／メモ</b> の順に「／」かタブか読点で区切ってください。</p>
-      <textarea id="resIn" rows="9" placeholder="例）&#10;ふれあいサロン東／インフォーマル／○○町内／無料／第2・第4水曜の午後、送迎なし、体操とお茶&#10;配食の会／インフォーマル／市内全域／一部／夕食の弁当、安否確認つき、前日までの申し込み"></textarea>
-      <div class="row">
-        <button class="btn main" id="doImport">読み込む</button>
-        <button class="btn small" id="doExport">いまの一覧を書き出す</button>
-      </div>
-      <div class="note hide" id="impMsg"></div>
-      <hr class="hr">
-      <h3>1件ずつ足す</h3>
+      <h2>1件ずつ足す</h2>
+      <p class="muted" style="margin:0">お使いの地域でよく頼る先を、思いついた順に入れてください。<b>ここに入れたものだけが「サービスの組み立て」に出ます。</b>最初は5件ほどで十分です。あとから足せます。</p>
       <div class="row">
         <label class="fld grow">名前<input type="text" id="nName" placeholder="事業所名・団体名（公開されているもの）"></label>
         <label class="fld grow">種別<select id="nKind"></select></label>
@@ -344,7 +336,20 @@ body:not(.noai) .noai-only{display:none !important}
       </div>
       <label class="fld">メモ・条件<input type="text" id="nNote" placeholder="例：第2・第4水曜の午後、送迎なし、要介護でも可"></label>
       <p class="muted" style="margin:0">メモに「配食」「入浴」「送迎」「見守り」などの言葉を入れておくと、困りごとからの絞り込みで見つかりやすくなります。</p>
-      <div class="row"><button class="btn" id="addRes">足す</button></div>
+      <div class="row"><button class="btn main" id="addRes">足す</button></div>
+      <p class="muted" style="margin:0">何を入れればよいか迷ったら、<b>直近の担当者会議で名前が出た先</b>から入れていくのが早いです。介護保険のサービスだけでなく、近所のサロン・配食・ボランティア・民生委員なども入れてください。そちらのほうが、この道具では役に立ちます。</p>
+      <hr class="hr">
+      <details id="impBox">
+        <summary>すでに一覧をお持ちの方（まとめて貼り込む・書き出す）</summary>
+        <p class="muted" style="margin:8px 0 0">お手持ちの一覧をそのまま貼れます。行で書くときは <b>名前／種別／範囲／費用／メモ</b> の順に「／」かタブか読点で区切ってください。JSON（<code>res</code> という配列）でも読めます。</p>
+        <textarea id="resIn" rows="7" placeholder="例）&#10;ふれあいサロン東／インフォーマル／○○町内／無料／第2・第4水曜の午後、送迎なし、体操とお茶&#10;配食の会／インフォーマル／市内全域／一部／夕食の弁当、安否確認つき、前日までの申し込み"></textarea>
+        <div class="row">
+          <button class="btn" id="doImport">読み込む</button>
+          <button class="btn small" id="doExport">いまの一覧を書き出す</button>
+        </div>
+        <div class="note hide" id="impMsg"></div>
+        <p class="muted" style="margin:0">書き出したものを別の端末で貼り戻せば、一覧を移せます。</p>
+      </details>
     </div>
 
     <div class="card">
@@ -403,7 +408,7 @@ body:not(.noai) .noai-only{display:none !important}
         <dt>拾う</dt><dd>入れた文から「本人・家族の言葉」「日付と約束ごと」「困りごと」を仕分けて並べる。言葉さがしなので取りこぼします。</dd>
         <dt>確かめ</dt><dd>様式ごとに、書けたかどうかを一つずつ確かめる。</dd>
         <dt>しぼる</dt><dd>困りごとを選ぶと、登録した資源の中から合いそうなものを出す。インフォーマルは別枠で見せます。</dd>
-        <dt>台帳</dt><dd>地域の資源の貼り込み・追加・書き出し。名前の置き換え。下書きの控え（20件）。</dd>
+        <dt>台帳</dt><dd>地域の資源の追加・貼り込み・書き出し。名前の置き換え。下書きの控え（20件）。</dd>
       </dl>
       <h3 style="color:var(--accent)">AIが要ること</h3>
       <dl class="about">
@@ -909,14 +914,14 @@ function renderRes(){
   $("resCount").textContent=S.res.length?("全"+S.res.length+"件"):"";
   var list=S.res.filter(function(r){return S.filter==="all"||r.kind===S.filter;});
   box.textContent="";
-  if(!list.length){box.appendChild(el("p","muted","まだありません。左から貼り込むか、1件ずつ足してください。"));return;}
+  if(!list.length){box.appendChild(el("p","muted","まだありません。左の欄に、よく使う先を1件入れてみてください。"));return;}
   var d=el("div","res");
   list.forEach(function(r){d.appendChild(resRow(r,true));});
   box.appendChild(d);
 }
 function renderPlanRes(){
   var box=$("planRes");box.textContent="";
-  if(!S.res.length){box.appendChild(el("p","muted","登録がありません。「地域の資源」で貼り込むと、名前を挙げた案になります。"));return;}
+  if(!S.res.length){box.appendChild(el("p","muted","登録がありません。「地域の資源」で足すと、名前を挙げた案になります。"));return;}
   var d=el("div","res");
   S.res.forEach(function(r){d.appendChild(resRow(r,false));});
   box.appendChild(d);
@@ -955,7 +960,7 @@ function renderNeeds(){
   if(!S.res.length){
     var w=el("div","note warn");
     w.appendChild(el("b",null,"資源の登録がありません。"));
-    w.appendChild(document.createTextNode("「地域の資源」で貼り込むか、1件ずつ足してください。下は、選んだ困りごとについて確かめるとよい種別です。"));
+    w.appendChild(document.createTextNode("「地域の資源」で1件ずつ足してください。下は、選んだ困りごとについて確かめるとよい種別です。"));
     box.appendChild(w);
   }
   NEEDS.forEach(function(n){
