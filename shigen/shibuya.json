@@ -1,0 +1,206 @@
+{
+ "area": "渋谷区",
+ "got": "2026-12-17",
+ "top": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/",
+ "note": "渋谷区の公式サイトの「高齢者の在宅支援」などから拾ったもの。サロンの一覧は区の『しぶサーチ』で探せます。",
+ "res": [
+  {
+   "name": "高齢者等配食サービス",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "part",
+   "note": "配食事業協力店が自宅に栄養バランスのとれた食事を届け、同時に安否確認を行う。渋谷区在住かつ在宅で、75歳以上または介護保険の認定を受けた方など。補助額・利用限度・利用できる店舗は出典のページと利用案内PDFで確認",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/haisyoku_sa-bisu.html",
+   "asof": "2026-10-21"
+  },
+  {
+   "name": "食事券の販売",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "part",
+   "note": "協力店で使える食事券を販売。介護保険の要支援・要介護認定を受けた在宅の方。1人月3冊まで。購入した本人以外は使えない",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/syokujiken.html",
+   "asof": "2026-12-09"
+  },
+  {
+   "name": "高齢者救急通報システムの設置",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "自宅で具合が悪くなった時やけがをした時に救急通報ボタンを押すと民間事業者に通報。ボタン使用時や通信異常時は民間受信センターにつながり安否確認、緊急事態または応答なしと判断されると対応がとられる",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/k_tsuho.html",
+   "asof": "2026-09-15"
+  },
+  {
+   "name": "高齢者見守りサービス",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "見守り機能を備えたIoT機器を自宅に取り付け、離れて暮らす家族などがスマートフォンで安否を確認できる。機器は「MaBeeeみまもり電池」など複数から選ぶ",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/mimamori_sa-bisu.html",
+   "asof": "2026-10-01"
+  },
+  {
+   "name": "セーフティネット見守りサポート事業",
+   "kind": "informal",
+   "area": "区内",
+   "cost": "free",
+   "note": "見守りサポート協力員が、ひとり暮らしや高齢者だけで暮らす方で日常生活に不安があり見守りが必要な方に、日常生活の見守りや援助、医療や介護サービスの橋渡しをする。費用は無料。地域包括支援センターに相談",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/safety_s.html",
+   "asof": "2023-03-17"
+  },
+  {
+   "name": "軽作業代行サービス",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "part",
+   "note": "日常生活における簡単な作業を安価で代行。区内在住の65歳以上の在宅で、ひとり暮らし、65歳以上のみの世帯、日中65歳以上のみになる方など。サービス内容と利用金額は出典のページとチラシで確認",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/keisagyou_daikou.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "ホームヘルプサービス（渋谷区独自）",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "区独自のホームヘルプサービス。すべてのサービスで介護保険または総合事業のサービスが優先する。内容・対象・費用・利用回数は出典のページで確認",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/s_help.html",
+   "asof": "2026-09-24"
+  },
+  {
+   "name": "高齢者 理容・美容利用券交付",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "part",
+   "note": "区内の指定理容・美容店または自宅で使える利用券を交付。在宅で生活する要介護4または5の65歳以上。施設入所中は申し込み・利用ができない",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/n_biyou.html",
+   "asof": "2026-07-01"
+  },
+  {
+   "name": "高齢者寝具乾燥",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "寝具を干すことが困難な方に寝具の乾燥を行う。居宅で生活する65歳以上で、ひとり暮らしまたは65歳以上のみの世帯、要支援・要介護の認定、虚弱などで寝具を干すのが困難、のすべてに該当する方",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/n_singu.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "高齢者マッサージサービス",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "part",
+   "note": "区内在住65歳以上が対象。1回35分程度、同一日に1人1回。会場は総合ケアコミュニティ・せせらぎ、はつらつセンター幡ヶ谷、はつらつセンター富ヶ谷、千駄ヶ谷敬老館など（各会場28人）。受付は9時30分〜14時15分",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/r_massage.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "介護予防デイサービス支援",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "part",
+   "note": "総合事業の国基準通所サービスが週1回しか使えない場合の上乗せ。要支援1で区内の通所介護事業所を利用している方。週1回まで、1回600円（生活保護受給中は無料。昼食代等は別）",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/s_yoboday.html",
+   "asof": "2024-08-20"
+  },
+  {
+   "name": "高齢者補聴器購入費助成",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "part",
+   "note": "補聴器の購入費を助成。対象と助成額は出典のページで確認",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/hocyouki-jyosei.html",
+   "asof": ""
+  },
+  {
+   "name": "住宅設備改修給付",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "住宅設備の改修費を給付。対象と内容は出典のページで確認",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/s_house.html",
+   "asof": ""
+  },
+  {
+   "name": "訪問入浴介護（上乗せ分）",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "介護保険の訪問入浴介護への区の上乗せ分。対象と費用は出典のページで確認",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/n_houmon.html",
+   "asof": ""
+  },
+  {
+   "name": "介護保険と主な区独自の福祉サービス",
+   "kind": "other",
+   "area": "区内",
+   "cost": "free",
+   "note": "渋谷区が出している、介護保険と区独自サービスのまとめ",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-zaitaku/kaigo.html",
+   "asof": ""
+  },
+  {
+   "name": "しぶサーチ（地域・社会資源情報検索システム）",
+   "kind": "soudan",
+   "area": "区内",
+   "cost": "free",
+   "note": "渋谷区の地域資源・社会資源を検索できる区のシステム。サロンや通いの場を探すときの入口",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/kayoinoba/shibu_search.html",
+   "asof": ""
+  },
+  {
+   "name": "趣味からはじまる通いの場づくりプロジェクト",
+   "kind": "informal",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "通いの場等活動支援事業。住民が集まる場づくりを区が支援する取り組み",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/kayoinoba/page_00038.html",
+   "asof": ""
+  },
+  {
+   "name": "緊急救急情報キット",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "緊急時に備えて本人の情報を入れておくキットを配付",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-shien/kinkyu_kit.html",
+   "asof": ""
+  },
+  {
+   "name": "渋谷区終活よりそい相談室",
+   "kind": "soudan",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "終活に関する区の相談窓口",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-shien/syukatsu.html",
+   "asof": ""
+  },
+  {
+   "name": "地域包括支援センターオンライン相談窓口",
+   "kind": "soudan",
+   "area": "区内",
+   "cost": "free",
+   "note": "地域包括支援センターにオンラインで相談できる窓口",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-shien/houkatsu-online.html",
+   "asof": ""
+  },
+  {
+   "name": "高齢者リフト付タクシー",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "リフト付タクシーの利用支援。対象と内容は出典のページで確認",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-idoshien/s_taxi.html",
+   "asof": ""
+  },
+  {
+   "name": "しぶや高齢者のしおり",
+   "kind": "other",
+   "area": "区内",
+   "cost": "free",
+   "note": "渋谷区の高齢者向けサービスをまとめた冊子",
+   "src": "https://www.city.shibuya.tokyo.jp/kenko/koreisha-seikatsu/koreisha-shiori/",
+   "asof": ""
+  }
+ ]
+}

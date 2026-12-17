@@ -1,0 +1,179 @@
+{
+ "area": "小金井市",
+ "got": "2026-12-17",
+ "top": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/index.html",
+ "note": "小金井市の公式サイトから、介護保険外の高齢者サービスを拾ったもの。サロンなど住民主体のインフォーマルは載っていません。",
+ "res": [
+  {
+   "name": "高齢者食事支援サービス",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "part",
+   "note": "配食事業者が夕食の配達を通じて安否確認。要支援・要介護で日常の買い物・炊事に支障があり、ひとりぐらしまたは高齢者のみ世帯。市の負担は課税世帯100円・非課税世帯400円で、超えた分が利用者負担。要支援1〜要介護2は週3食（計画書に定めれば週6食）、要介護3以上は週6食まで。ひと声訪問の利用者は対象外。介護福祉課高齢福祉係 042-387-9843",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/shokujishiennservice.html",
+   "asof": "2026-06-04"
+  },
+  {
+   "name": "ひと声訪問（牛乳等の配達）",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "free",
+   "note": "牛乳またはコーヒー牛乳を1世帯週3回、市内の牛乳店から配達して見守り。日常的に見守りが必要な65歳以上ひとりぐらしまたは65歳以上の世帯で市民税非課税。配食サービス利用世帯・高齢者住宅入居世帯は対象外。毎年申込書と見守り状況聴き取り表の提出が必要",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/hitokoehoumon.html",
+   "asof": "2026-05-07"
+  },
+  {
+   "name": "高齢者救急代理通報システム",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "ペンダント等の無線発報器で救急代理通報事業者に通報し、安全確認と必要に応じて救急車の手配。火災センサーも附帯利用可。65歳以上ひとりぐらしまたは高齢者のみ世帯で、救急車を呼ぶような慢性疾患があり発作時に自分で通報が困難な方（日中・夜間のみ一人も可）。通報は原則として固定電話のアナログ回線を使う",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/kinnkyuutuuhou.html",
+   "asof": "2024-02-13"
+  },
+  {
+   "name": "おむつの配達サービス",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "free",
+   "note": "指定の紙おむつ・パッド等から希望の品を月額8,000円（税別）の範囲で市が負担し月1回配達。要介護4または5で失禁状態、市民税非課税世帯、65歳以上在宅（40〜64歳の特定疾病該当者を含む）。入院・施設入所中は不可。毎年申込書の提出が必要",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/omutuhaitatu.html",
+   "asof": "2026-10-19"
+  },
+  {
+   "name": "特別生活援助（大掃除等のお手伝い）",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "衣類の衣替え、大掃除、大型家具の移動、照明器具の交換。65歳以上ひとりぐらしまたは高齢者のみ世帯で市民税非課税、日常生活援助が必要な虚弱な方または要支援・要介護。ごみの分別やごみ出しの支援はできない",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/tokubetuseikatuenjo.html",
+   "asof": "2020-12-16"
+  },
+  {
+   "name": "友愛活動員（お話し相手）",
+   "kind": "informal",
+   "area": "市内",
+   "cost": "free",
+   "note": "ボランティアの友愛活動員が週に一度、訪問または電話で話し相手になる。65歳以上のひとりぐらし高齢者または65歳以上の高齢者世帯。日中のみ一人の方も利用できる",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/yuuaikatudouriyousya.html",
+   "asof": "2026-12-01"
+  },
+  {
+   "name": "高齢者訪問理美容サービス",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "part",
+   "note": "自宅で訪問理美容を利用した費用の一部を助成。カット・洗髪・顔そり等は2,000円まで、出張費は1,100円まで。満65歳以上で要介護3以上の単独外出が困難な方、市民税非課税、サービスを受ける際に必ず立会人がいること。事前に市への登録が必要",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/houmonnribiyou.html",
+   "asof": "2026-11-26"
+  },
+  {
+   "name": "高齢者福祉電話の貸与",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "part",
+   "note": "福祉電話を貸与。設置料・毎月の基本料金・通話料700円までを市が助成し、それを超える分は自己負担。外出困難など定期的に安否確認が必要で近隣に親族が住んでいない、65歳以上ひとりぐらしまたは65歳以上のみ世帯で電話（携帯含む）がなく市民税非課税",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/hukusidenwanotaiyo.html",
+   "asof": "2019-07-04"
+  },
+  {
+   "name": "ICT機器を活用した高齢者見守り事業",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "自宅のトイレ等の電球を無線通信機能付きLED電球に交換し、24時間点灯・消灯の動きがない場合に知らせる。ひとりぐらしの高齢者が対象。令和8年10月1日から試行的に開始",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/ictmimamorijigyou.html",
+   "asof": "2026-09-17"
+  },
+  {
+   "name": "緊急ショートステイ",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "介護者の急病・事故・災害・葬儀その他緊急の理由で介護ができないとき、一時的に施設で介護。要介護度や認定申請の有無は問わないが、認定を受けている方は介護保険のサービスが優先。原則1回7日以内（延長できる場合あり）。初回は所定の診断書またはかかりつけ医から施設への医療情報提供が必要",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/kinkyuushoto.html",
+   "asof": "2025-09-25"
+  },
+  {
+   "name": "入浴券の支給（公衆浴場）",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "free",
+   "note": "公衆浴場の入浴券を月7枚ずつ、年4回（4月・7月・10月・1月）に分けて支給。見守りが必要な65歳以上のひとりぐらしで自宅に風呂がない、または壊れている・身体的状況で使えない方。近隣に親族が居住している場合、生活保護受給の場合は不可。本人が介護福祉課窓口まで受け取りに行く",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/koushuuyokujou.html",
+   "asof": "2025-10-03"
+  },
+  {
+   "name": "自立支援日常生活用具の給付",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "腰掛便座・入浴補助用具・手すり・スロープは、おおむね65歳以上で要介護認定が非該当の虚弱な高齢者（地域包括支援センター職員が訪問調査）。シルバーカー・一本杖・電磁調理器は原則65歳以上で要支援・要介護の方",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/nitijouseikatuyougu.html",
+   "asof": "2026-03-30"
+  },
+  {
+   "name": "寝具の乾燥事業",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "free",
+   "note": "月1回、敷布団2枚・掛布団1枚・毛布1枚を車で回収して乾燥。年2回は丸洗いも行う。おおむね65歳以上のひとりぐらしまたは高齢者のみ世帯で、心身の障害・傷病等により寝具類の衛生管理が困難な方。入院中・入所中は不可",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/singukansoujiygou.html",
+   "asof": "2021-07-01"
+  },
+  {
+   "name": "GPS端末貸与（徘徊高齢者家族支援サービス）",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "part",
+   "note": "GPSの電波網で居所不明となった高齢者の位置情報を提供。認知症による徘徊のある65歳以上を在宅で介護している市内在住の方。月額は市民税非課税世帯90円・課税世帯330円、登録料は非課税330円・課税1,100円（いずれも税込）",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/gps.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "高齢者補聴器購入費助成",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "part",
+   "note": "補聴器の購入費用を1人あたり3万円を上限に助成（1人1台）。満65歳以上の市民で住民税非課税、聴覚障がいによる補装具購入費支給の対象でない、耳鼻咽喉科の医師による聴力検査で補聴器が必要と認められた方（中等度難聴相当）",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/D0503030202308141533.html",
+   "asof": "2026-10-21"
+  },
+  {
+   "name": "家具転倒防止器具等取付",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "free",
+   "note": "タンス・本棚・食器棚などの転倒防止器具の取り付けとガラスの飛散防止フィルム。取り付け費用と器具代を市が負担（器具代は1世帯5か所以内で上限10,000円）。65歳以上ひとりぐらしまたは高齢者のみ世帯、取り付けた家屋に引き続き居住、過去に申し込んだことが無い世帯。利用は1世帯1回限り",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/kagutenntoubousi.html",
+   "asof": "2026-06-29"
+  },
+  {
+   "name": "高齢者住宅火災直接通報システム",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "木造一戸建てに住む認知症のひとりぐらし高齢者または高齢者のみ世帯の自宅に設置。おおむね30分以内に到着できる場所に親族の介護者がいること、認知症と診断され要支援1以上で、火や煙を見ても119番通報を行わない危険性が高い方",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/D050303020210726150.html",
+   "asof": "2021-07-28"
+  },
+  {
+   "name": "小金井市の地域包括支援センター（一覧）",
+   "kind": "soudan",
+   "area": "市内",
+   "cost": "free",
+   "note": "担当地区ごとに市内に複数。一覧と担当地区は出典のページで確認してください",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/chiikihoukatsu/index.html",
+   "asof": ""
+  },
+  {
+   "name": "介護保険外のサービス一覧（小金井市）",
+   "kind": "other",
+   "area": "市内",
+   "cost": "free",
+   "note": "市が出している介護保険外の高齢者サービスの入口。ここに無いものもこのページから探せます",
+   "src": "https://www.city.koganei.lg.jp/kenkofukuhsi/koreishafukushi/kaigohokengai/index.html",
+   "asof": ""
+  }
+ ]
+}

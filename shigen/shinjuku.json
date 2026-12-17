@@ -1,0 +1,251 @@
+{
+ "area": "新宿区",
+ "got": "2026-12-17",
+ "top": "https://www.city.shinjuku.lg.jp/fukushi/index05_02.html",
+ "note": "新宿区の公式サイトの「在宅生活を支えるサービス」から拾ったもの。一部は一覧ページだけを出典にしています。",
+ "res": [
+  {
+   "name": "配食サービス",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "part",
+   "note": "食事の支度が困難な方に、安否確認を兼ねて昼食の弁当を自宅まで届ける。65歳以上で一人暮らしの方、または65歳以上のみの世帯（日中にその状況となる世帯も可）。本人不在時は受け渡しができない",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00003.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "地域見守り協力員事業",
+   "kind": "informal",
+   "area": "区内",
+   "cost": "free",
+   "note": "地域見守り協力員（ボランティア）が定期的に訪問し、見守り・声かけを行う。新宿区内に住所がある75歳以上の一人暮らしの方、または75歳以上の高齢者のみの世帯（日中にその状況になる方も可）",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00014.html",
+   "asof": "2026-08-07"
+  },
+  {
+   "name": "高齢者緊急通報システム",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "65歳以上の一人暮らし等で、慢性疾患があるなど日常生活をするうえで常時注意を要する方の自宅に無線発報器を設置。家庭内で病気や事故などの緊急事態に陥った時に警備会社に通報できる",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00018.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "徘徊高齢者探索サービス",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "位置情報専用端末機（GPS）を貸出し、位置情報を電話やインターネットで知らせる。認知症による徘徊のある60歳以上の高齢者を在宅で介護している方",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00019.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "回復期生活支援サービス",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "一時的に身体機能が低下した方にヘルパーを派遣。65歳以上で一人暮らしまたは65歳以上のみの世帯（日中にその状態となる世帯も可）で、退院または通院の開始日から一定期間内の方",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00020.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "理美容サービス",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "外出が困難な方等の自宅へ理容師・美容師が出張して調髪・カットを行う。65歳以上の在宅で、要介護4・5の方、身体障害者手帳1・2級または愛の手帳1・2度の方、寝たきりと同様の状態で外出困難な方のいずれか",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00004.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "寝具乾燥消毒サービス",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "free",
+   "note": "寝具の衛生管理が困難な方に、寝具の乾燥消毒と水洗いを行う。65歳以上の在宅で、一人暮らしまたは65歳以上のみの世帯など。令和8年度より住民税非課税の方も自己負担なしの対象になった",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00007.html",
+   "asof": "2026-10-26"
+  },
+  {
+   "name": "おむつ費用助成",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "part",
+   "note": "日常的におむつを必要とする方におむつ費用を助成。令和6年1月利用分から助成限度額が月額7,000円から10,000円に変更。令和6年4月利用分から、要介護1以上で第2号被保険者の方も対象に追加",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00006.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "高齢者緊急ショートステイ",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "高齢者を介護する家族が、急病・けが・親族等の葬儀への参加などで介護できない場合に、有料老人ホーム等の居室を緊急ショートステイとして利用できる",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00023.html",
+   "asof": "2023-07-01"
+  },
+  {
+   "name": "介護者リフレッシュ支援事業",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "介護者のリフレッシュを支援するためヘルパーを派遣。要介護1以上の方、または認知症高齢者の日常生活自立度2以上の65歳以上の在宅高齢者を日常的に介護している区民",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00002.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "自立支援住宅改修",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "介護保険の要介護認定結果が非該当の方に住宅の改修を行う。65歳以上で日常生活動作に不安のある方。手すりの取付け、段差や傾斜の解消（スロープの設置）など",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00011.html",
+   "asof": "2018-08-01"
+  },
+  {
+   "name": "補聴器の支給等",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "65歳以上で聴力が低下した方に補聴器を支給。障害者の制度で支給されていない方。令和8年4月1日より制度内容が変わった",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00009.html",
+   "asof": "2026-04-01"
+  },
+  {
+   "name": "おむつあっせん制度",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "おむつのあっせん。内容は出典のページで確認",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00005.html",
+   "asof": ""
+  },
+  {
+   "name": "自立支援日常生活用具の支給",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "日常生活用具の支給。対象と種目は出典のページで確認",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00010.html",
+   "asof": ""
+  },
+  {
+   "name": "住宅設備改修",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "住宅設備の改修。内容は出典のページで確認",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00012.html",
+   "asof": ""
+  },
+  {
+   "name": "高齢者在宅サービスセンター",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "在宅の高齢者を支えるセンター。内容は出典のページで確認",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00015.html",
+   "asof": ""
+  },
+  {
+   "name": "火災安全システム",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "火災を感知して通報する仕組み。対象は出典のページで確認",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00017.html",
+   "asof": ""
+  },
+  {
+   "name": "災害時要援護者名簿の登録",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "free",
+   "note": "災害時に支援が必要な方の名簿への登録",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00022.html",
+   "asof": ""
+  },
+  {
+   "name": "敬老杖の支給",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "杖の支給。対象は出典のページで確認",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/file05_02_00008.html",
+   "asof": ""
+  },
+  {
+   "name": "高齢者見守りキーホルダー",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "free",
+   "note": "登録番号入りのキーホルダーとシールを配布し、道に迷ったときや倒れたときに身元確認をしやすくする。65歳以上の方。配布は各高齢者総合相談センターや高齢者支援課",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/index05_02.html",
+   "asof": ""
+  },
+  {
+   "name": "高齢者見守り登録事業",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "見守りの登録。内容は出典の一覧ページから",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/index05_02.html",
+   "asof": ""
+  },
+  {
+   "name": "地域安心カフェ",
+   "kind": "informal",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "地域で集まれる場。内容は出典の一覧ページから",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/index05_02.html",
+   "asof": ""
+  },
+  {
+   "name": "一人暮し認知症高齢者への生活支援サービス",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "一人暮らしの認知症高齢者への生活支援。内容は出典の一覧ページから",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/index05_02.html",
+   "asof": ""
+  },
+  {
+   "name": "家族介護者等支援事業",
+   "kind": "kogai",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "家族介護者への支援。内容は出典の一覧ページから",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/index05_02.html",
+   "asof": ""
+  },
+  {
+   "name": "在宅生活を支えるサービス（新宿区）",
+   "kind": "other",
+   "area": "区内",
+   "cost": "free",
+   "note": "新宿区が出している在宅の高齢者向けサービスの一覧。ここに挙げた新宿区の項目はこのページから拾ったもの",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/index05_02.html",
+   "asof": ""
+  },
+  {
+   "name": "新宿区社会福祉協議会",
+   "kind": "soudan",
+   "area": "区内",
+   "cost": "unknown",
+   "note": "地域見守り協力員などを担っている。サロンやボランティアを聞く先",
+   "src": "https://www.shinjuku-shakyo.jp/",
+   "asof": ""
+  },
+  {
+   "name": "高齢者総合相談センター（地域包括支援センター）",
+   "kind": "soudan",
+   "area": "区内",
+   "cost": "free",
+   "note": "新宿区の地域包括支援センターにあたる窓口。各地域にあり、サービスの紹介や利用手続きの相談を受ける。一覧は区の「高齢者くらしのおたすけガイド」や区のページで確認",
+   "src": "https://www.city.shinjuku.lg.jp/fukushi/index05_02.html",
+   "asof": ""
+  }
+ ]
+}

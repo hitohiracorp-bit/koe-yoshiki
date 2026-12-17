@@ -1,0 +1,179 @@
+{
+ "area": "国分寺市",
+ "got": "2026-12-17",
+ "top": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/",
+ "note": "国分寺市の公式サイトの「在宅生活を支えるサービス」などから拾ったもの。",
+ "res": [
+  {
+   "name": "高齢者生活支援ヘルパー",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "骨折などで日常生活に支障がある高齢者、要介護・要支援の認定更新時に非該当となった高齢者が使えるヘルパー。65歳以上の在宅高齢者で、ひとり暮らしまたは高齢者のみの世帯。短期間での回復が見込まれる方など",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/1001798.html",
+   "asof": "2023-04-10"
+  },
+  {
+   "name": "生活支援ショートステイ",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "同居している家族の疾病・事故その他やむを得ない理由で自宅での生活が困難な65歳以上に対するショートステイ。7日間を限度（市長が必要と認めるときは14日を超えない範囲で延長可）",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/1001799.html",
+   "asof": "2025-01-09"
+  },
+  {
+   "name": "高齢者救急通報システム",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "急病や事故など緊急の際に簡単な操作で外部に通報できる機器を自宅に設置。65歳以上のひとり暮らしまたは高齢者のみの世帯。令和2年6月に「緊急通報システム」から名称変更。高齢福祉課に連絡のうえ訪問調査と判定会議を経て決まる",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/1001801.html",
+   "asof": "2021-05-06"
+  },
+  {
+   "name": "寝具洗濯乾燥消毒サービス",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "建物の立地条件から自然乾燥が困難な住宅に住み、寝具を干すのが困難な方に、寝具の乾燥消毒や丸洗いを行う。65歳以上のひとり暮らし、高齢者または身体障害者のみの世帯などで住民税非課税世帯",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/1001804.html",
+   "asof": "2019-08-26"
+  },
+  {
+   "name": "無料入浴券",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "free",
+   "note": "市内在住の満65歳以上の高齢者のみの世帯で、自宅に入浴設備のない方。生活福祉課へ直接申請（印鑑が必要）。前期分（4〜9月分）を6月に、後期分（10月〜翌3月分）を支給",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/1001809.html",
+   "asof": "2025-01-28"
+  },
+  {
+   "name": "外出時の安心を支えるサービス（GPS）",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "認知症の症状で道に迷う恐れのある高齢者等の早期発見・安全確保のため、家族に探索機（GPS機器）を貸し出す。40歳以上の市内在住の方の家族。心臓ペースメーカーを使用している方には貸与できない",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/1001811.html",
+   "asof": "2026-11-09"
+  },
+  {
+   "name": "高齢者等紙おむつ等支給事業",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "居宅で生活している要介護3以上で常時紙おむつなどが必要な方に、月1回紙おむつなどを支給。国分寺市民で満40歳以上",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/1013891.html",
+   "asof": "2026-07-27"
+  },
+  {
+   "name": "高齢者等訪問理容・美容サービス",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "part",
+   "note": "国分寺地区理容組合・東京都美容生活衛生同業組合立川支部の協力店舗の理容師・美容師によるカット。自宅で受けることも、店舗へ行って受けることもできる。市内のご自宅に在宅で、介護保険が要介護3以上（40歳以上）の方",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/1020083.html",
+   "asof": "2026-08-07"
+  },
+  {
+   "name": "高齢者見守りサービス助成事業",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "part",
+   "note": "見守りサービスの導入費用の一部（上限3,000円）を助成。65歳以上の一人暮らしや高齢者のみの世帯。家電や照明器具、ガス、水道などが一定時間使われなかった場合に、登録された家族等へ機器が自動的に通報する仕組み",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/1030282.html",
+   "asof": "2026-05-19"
+  },
+  {
+   "name": "高齢者自立支援住宅改修",
+   "kind": "kogai",
+   "area": "市内",
+   "cost": "part",
+   "note": "身体の状況などから住宅を改修する必要がある方に改修費の一部を助成。介護保険の住宅改修が優先なので、まず介護認定を受ける必要がある。リフォームや設備の老朽化を目的としたものは対象外",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/1001815.html",
+   "asof": "2023-08-09"
+  },
+  {
+   "name": "地域包括支援センター（市内6か所）",
+   "kind": "soudan",
+   "area": "市内",
+   "cost": "free",
+   "note": "もとまち（東元町・西元町・南町）／こいがくぼ（泉町・西恋ヶ窪・東戸倉）／ほんだ（本町・本多・東恋ヶ窪）／なみき（富士本・新町・並木町・北町）／ひよし（戸倉・日吉町・内藤）／ひかり（光町・高木町・西町）。来所前に電話を入れるとよい",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/1011688/1026548.html",
+   "asof": ""
+  },
+  {
+   "name": "おれんじcafe（認知症カフェ）",
+   "kind": "informal",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "認知症の人や家族が気軽に集える場所",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/1008427/1013794.html",
+   "asof": ""
+  },
+  {
+   "name": "認知症の人を支える家族の会（きさらぎ会）",
+   "kind": "informal",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "認知症の人を支える家族の集まり",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/1008427/1008516.html",
+   "asof": ""
+  },
+  {
+   "name": "まちのおれんじマップ",
+   "kind": "soudan",
+   "area": "市内",
+   "cost": "free",
+   "note": "認知症に関する地域の資源をまとめた市のマップ",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/1008427/1037338.html",
+   "asof": ""
+  },
+  {
+   "name": "認知症の症状でお困りごとを専門チームが支援（認知症初期集中支援）",
+   "kind": "soudan",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "専門チームが認知症の困りごとを支援する市の仕組み",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/1008427/1008451.html",
+   "asof": ""
+  },
+  {
+   "name": "老人クラブ",
+   "kind": "informal",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "地域の老人クラブ。活動内容と連絡先は出典のページで確認",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/1011673/1001826.html",
+   "asof": ""
+  },
+  {
+   "name": "地域生きがい交流事業",
+   "kind": "informal",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "地域での交流の場をつくる市の事業",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/1011673/1001775/index.html",
+   "asof": ""
+  },
+  {
+   "name": "生きがいセンター",
+   "kind": "informal",
+   "area": "市内",
+   "cost": "unknown",
+   "note": "高齢者の生きがいづくりの場",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/1011673/1001827.html",
+   "asof": ""
+  },
+  {
+   "name": "在宅生活を支えるサービス（国分寺市）",
+   "kind": "other",
+   "area": "市内",
+   "cost": "free",
+   "note": "市が出している在宅の高齢者向けサービスの入口",
+   "src": "https://www.city.kokubunji.tokyo.jp/kenkou-fukushi/koureishien/zaitaku/index.html",
+   "asof": ""
+  }
+ ]
+}

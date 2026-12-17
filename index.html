@@ -140,6 +140,9 @@ ul.chk li.done label{color:var(--muted);text-decoration:line-through}
 /* AIのあるなしで出し分ける */
 body.noai .ai-only{display:none !important}
 body:not(.noai) .noai-only{display:none !important}
+.chk{display:inline-block;font-size:11px;padding:1px 6px;border-radius:999px;background:#fdecea;color:#8a1c12;margin-left:6px}
+.chk.ok{background:#e8f5e9;color:#1b5e20}
+.src a{color:var(--accent)}
 @media (pointer:coarse){
   body{font-size:16px}
   button.btn{font-size:15px;min-height:46px}
@@ -338,6 +341,17 @@ body:not(.noai) .noai-only{display:none !important}
       <p class="muted" style="margin:0">メモに「配食」「入浴」「送迎」「見守り」などの言葉を入れておくと、困りごとからの絞り込みで見つかりやすくなります。</p>
       <div class="row"><button class="btn main" id="addRes">足す</button></div>
       <p class="muted" style="margin:0">何を入れればよいか迷ったら、<b>直近の担当者会議で名前が出た先</b>から入れていくのが早いです。介護保険のサービスだけでなく、近所のサロン・配食・ボランティア・民生委員なども入れてください。そちらのほうが、この道具では役に立ちます。</p>
+      <hr class="hr">
+      <div id="areaBox" class="hide">
+        <h3>地域から読み込む</h3>
+        <p class="muted" style="margin:0">区市が出している、介護保険ではないサービスをこちらで集めてあります。地域を選んで押すと一覧に入ります。<b>サロンなど住民が担っているものは、公開されていないのでほとんど入っていません。</b>そこはご自分で足してください。</p>
+        <div class="row">
+          <label class="fld grow">地域<select id="areaSel"></select></label>
+          <button class="btn" id="doArea">読み込む</button>
+        </div>
+        <div class="note hide" id="areaMsg"></div>
+        <p class="muted" style="margin:0">1件ずつに出典のページと、そのページの更新日を付けてあります。<b>制度は変わるので、利用者に案内する前に出典で確かめてください。</b>確かめたら「確かめた」に印を付けられます。</p>
+      </div>
       <hr class="hr">
       <details id="impBox">
         <summary>すでに一覧をお持ちの方（まとめて貼り込む・書き出す）</summary>
@@ -891,9 +905,24 @@ function resRow(r,withDel){
   var nm=el("div","nm",r.name);
   var kb=el("span","kind"+(r.kind==="informal"?" informal":""),kindName(r.kind));
   nm.appendChild(document.createTextNode(" "));nm.appendChild(kb);
+  if(r.src)nm.appendChild(el("span","chk"+(r.checked?" ok":""),r.checked?"確かめた":"要確認"));
   var bits=[];if(r.area)bits.push(r.area);bits.push("費用 "+costName(r.cost));if(r.note)bits.push(r.note);
   var sub=el("div","sub",bits.join("　／　"));
   mid.appendChild(nm);mid.appendChild(sub);
+  if(r.src){
+    var meta=el("div","sub src");
+    var a=document.createElement("a");a.href=r.src;a.target="_blank";a.rel="noopener";a.textContent="出典を開く";
+    meta.appendChild(a);
+    if(r.asof)meta.appendChild(document.createTextNode("　／　出典の更新日 "+r.asof));
+    if(withDel){
+      var lb=document.createElement("label");lb.style.marginLeft="10px";
+      var ck=document.createElement("input");ck.type="checkbox";ck.checked=!!r.checked;
+      ck.addEventListener("change",function(){r.checked=ck.checked;save();renderRes();});
+      lb.appendChild(ck);lb.appendChild(document.createTextNode(" 確かめた"));
+      meta.appendChild(lb);
+    }
+    mid.appendChild(meta);
+  }
   var acts=el("div","acts");
   if(withDel){
     var del=el("button","btn small","×");del.type="button";
@@ -928,6 +957,40 @@ function renderPlanRes(){
 }
 $("allRes").addEventListener("click",function(){S.res.forEach(function(r){r.use=true;});save();renderPlanRes();});
 $("noRes").addEventListener("click",function(){S.res.forEach(function(r){r.use=false;});save();renderPlanRes();});
+
+/* ---------- 地域から読み込む（公開版だけ。ファイルが無ければ出さない） ---------- */
+(function(){
+  var box=$("areaBox"),sel=$("areaSel"),btn=$("doArea");
+  if(!window.fetch)return;
+  fetch("shigen/index.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.areas||!d.areas.length)return;
+    d.areas.forEach(function(a){var o=el("option",null,a.name);o.value=a.key;sel.appendChild(o);});
+    box.classList.remove("hide");
+  })["catch"](function(){});
+  btn.addEventListener("click",function(){
+    var k=sel.value,msg=$("areaMsg");
+    msg.classList.remove("hide");msg.className="note";msg.textContent="読み込んでいます…";
+    fetch("shigen/"+k+".json").then(function(r){
+      if(!r.ok)throw new Error("ファイルが見つかりません");return r.json();
+    }).then(function(d){
+      var added=0,dup=0;
+      d.res.forEach(function(o){
+        var ar=(o.area==="市内"||o.area==="区内")?(d.area+"全域"):(o.area||d.area);
+        for(var i=0;i<S.res.length;i++)if(S.res[i].name===o.name&&S.res[i].area===ar){dup++;return;}
+        S.res.push({id:uid(),name:o.name,kind:o.kind,area:ar,cost:o.cost,note:o.note,
+          src:o.src||"",asof:o.asof||"",checked:false,use:true});
+        added++;
+      });
+      save();renderRes();renderNeeds();renderPlanRes();
+      msg.className="note";
+      msg.textContent=d.area+"から "+added+"件を足しました。"+
+        (dup?("　同じものが既にあった "+dup+"件は飛ばしました。"):"")+
+        "　集めたのは "+d.got+" です。"+(d.note||"");
+    })["catch"](function(e){
+      msg.className="note crit";msg.textContent="読み込めませんでした（"+e.message+"）。";
+    });
+  });
+})();
 
 /* ---------- ④ 困りごとからしぼる ---------- */
 (function(){
@@ -1040,7 +1103,8 @@ $("doImport").addEventListener("click",function(){
       var note=String(o.note||o.メモ||o.備考||"");
       if(o.cat)note=(note?note+"／":"")+String(o.cat);
       got.push({id:uid(),name:nm,kind:mapKind(o.kind||o.種別||""),
-        area:String(o.area||o.範囲||o.地区||""),cost:mapCost(o.cost||o.費用||""),note:note,use:true});
+        area:String(o.area||o.範囲||o.地区||""),cost:mapCost(o.cost||o.費用||""),note:note,use:true,
+        src:o.src||"",asof:o.asof||"",checked:false});
     });
   }else{
     t.split(/\r?\n/).forEach(function(line){
