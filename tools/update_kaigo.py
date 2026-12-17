@@ -3,6 +3,7 @@
 
   python -I tools/update_kaigo.py --check   … 新しい時点が出ているかだけ見る
   python -I tools/update_kaigo.py           … 作り直す（kaigo/*.json を上書き）
+  python -I tools/update_kaigo.py --force   … 同じ時点でも作り直す
 
 出典：厚生労働省「介護サービス情報公表システム」オープンデータ
       https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html
@@ -32,7 +33,26 @@ KINDS = [
 ]
 # 定員の欄に意味があるのはこの種別だけ（訪問系にも値が入っているので出さない）
 CAP_OK = {"150", "155", "160", "780", "720", "210", "220", "551", "730", "770"}
-PREF = "東京都"
+
+# 同梱する地域。都道府県まるごとなら pick を None に、一部だけなら市区町村名を見る関数を書く。
+# label は画面の市区町村欄でまとまりの見出しになる。
+TARGETS = [
+    {"pref": "東京都", "label": "東京都", "pick": None},
+    {"pref": "大阪府", "label": "大阪市", "pick": lambda city: city.startswith("大阪市")},
+]
+SCOPE = "＋".join(t["label"] for t in TARGETS)
+PREFS = set(t["pref"] for t in TARGETS)
+
+
+def area_of(pref, city):
+    """その事業所をどのまとまりに入れるか。対象外なら None。"""
+    for t in TARGETS:
+        if t["pref"] != pref:
+            continue
+        if t["pick"] is None or t["pick"](city):
+            return t["label"]
+    return None
+
 
 
 def curl(url, dest):
@@ -77,9 +97,11 @@ def main():
     newest_ts = max(links[c][1] for c, _ in KINDS if c in links)
     asof = asof_label(newest_ts)
     have = current()
-    same = have.get("asof") == asof and have.get("ts") == newest_ts
+    same = (have.get("asof") == asof and have.get("ts") == newest_ts
+            and have.get("scope") == SCOPE and "--force" not in sys.argv)
     print("掲載の最新 :", newest_ts, "→", asof)
     print("いま同梱中 :", have.get("ts", "（なし）"), "→", have.get("asof", "（なし）"))
+    print("同梱する地域:", SCOPE, "（いまは", have.get("scope", "（なし）"), "）")
     if missing:
         print("見つからない種別 :", ",".join(missing))
     if same:
@@ -90,7 +112,7 @@ def main():
         return 0
 
     out = collections.defaultdict(list)
-    nm = {}
+    nm, grp = {}, {}
     tmp = os.path.join(OUT, "_tmp.csv")
     for code, label in KINDS:
         if code not in links:
@@ -103,12 +125,17 @@ def main():
             rd = csv.reader(f)
             next(rd, None)
             for row in rd:
-                if len(row) < 20 or row[2] != PREF:
+                if len(row) < 20 or row[2] not in PREFS:
+                    continue
+                city = row[3].strip()
+                area = area_of(row[2], city)
+                if area is None:
                     continue
                 jis = (row[0] or "").strip()[:5]
                 if not jis.isdigit():
                     continue
-                nm[jis] = row[3].strip()
+                nm[jis] = city
+                grp[jis] = area
                 addr = (row[7] or "").strip()
                 if row[8].strip():
                     addr += " " + row[8].strip()
@@ -135,19 +162,25 @@ def main():
     for f in os.listdir(OUT):
         if re.match(r"^\d{5}\.json$", f):
             os.remove(os.path.join(OUT, f))
-    cities, total = [], 0
+    byarea = collections.OrderedDict((t["label"], []) for t in TARGETS)
+    total, ncity = 0, 0
     for jis in sorted(out):
         v = out[jis]
         v.sort(key=lambda r: (r["code"], r["name"]))
-        json.dump({"city": nm[jis], "jis": jis, "got": today, "asof": asof, "src": TOP, "res": v},
+        json.dump({"city": nm[jis], "jis": jis, "area": grp[jis], "got": today,
+                   "asof": asof, "src": TOP, "res": v},
                   io.open(os.path.join(OUT, jis + ".json"), "w", encoding="utf-8"),
                   ensure_ascii=False, separators=(",", ":"))
-        cities.append({"k": jis, "nm": nm[jis], "n": len(v)})
+        byarea[grp[jis]].append({"k": jis, "nm": nm[jis], "n": len(v)})
         total += len(v)
-    idx = {"pref": PREF, "got": today, "asof": asof, "ts": newest_ts, "src": TOP,
+        ncity += 1
+    areas = [{"nm": k, "cities": v} for k, v in byarea.items() if v]
+    for a in areas:
+        print("  ", a["nm"], len(a["cities"]), "市区町村",
+              sum(c["n"] for c in a["cities"]), "件")
+    idx = {"areas": areas, "scope": SCOPE, "got": today, "asof": asof, "ts": newest_ts, "src": TOP,
            "note": "厚生労働省『介護サービス情報公表システム』のオープンデータから、居宅で使うサービス19種別を抜き出したもの。年2回（6月末・12月末時点）更新。",
-           "svc": [[c, l] for c, l in KINDS],
-           "cities": cities}
+           "svc": [[c, l] for c, l in KINDS]}
     json.dump(idx, io.open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 
@@ -159,7 +192,7 @@ def main():
             io.open(HOWTO, "w", encoding="utf-8", newline="\n").write(h2)
             print("使い方のページの時点も直しました。")
 
-    print("RESULT=UPDATED  %s／%d市区町村／%d件" % (asof, len(cities), total))
+    print("RESULT=UPDATED  %s／%s／%d市区町村／%d件" % (asof, SCOPE, ncity, total))
     return 0
 
 

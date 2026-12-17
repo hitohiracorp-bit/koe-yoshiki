@@ -427,7 +427,7 @@ body:not(.noai) .noai-only{display:none !important}
       <label class="fld">メモ・条件<input type="text" id="nNote" placeholder="例：第2・第4水曜の午後、送迎なし、要介護でも可"></label>
       <p class="muted" style="margin:0">メモに「配食」「入浴」「送迎」「見守り」などの言葉を入れておくと、困りごとからの絞り込みで見つかりやすくなります。</p>
       <div class="row"><button class="btn main" id="addRes">足す</button></div>
-      <p class="muted kaigo-link hide" style="margin:0"><b>介護保険の指定事業所（訪問介護・通所介護・訪問看護など）は、上の「介護サービス」から探して入れられます。</b>東京都ぜんぶが入っています。</p>
+      <p class="muted kaigo-link hide" style="margin:0"><b>介護保険の指定事業所（訪問介護・通所介護・訪問看護など）は、上の「介護サービス」から探して入れられます。</b>東京都ぜんぶと大阪市（24区）が入っています。</p>
       <p class="muted" style="margin:0">何を入れればよいか迷ったら、<b>直近の担当者会議で名前が出た先</b>から入れていくのが早いです。介護保険のサービスだけでなく、近所のサロン・配食・ボランティア・民生委員なども入れてください。そちらのほうが、この道具では役に立ちます。</p>
       <hr class="hr">
       <div id="areaBox" class="hide">
@@ -468,7 +468,7 @@ body:not(.noai) .noai-only{display:none !important}
   <div class="grid2">
     <div class="card">
       <h2>介護サービスを探す</h2>
-      <p class="muted" style="margin:0">東京都の指定事業所を、厚生労働省が出している公表データから引いています（<b id="kAsof">—</b>）。市区町村を選んで読み込み、種類と名前でしぼってください。</p>
+      <p class="muted" style="margin:0">東京都と大阪市の指定事業所を、厚生労働省が出している公表データから引いています（<b id="kAsof">—</b>）。市区町村を選んで読み込み、種類と名前でしぼってください。</p>
       <div class="row">
         <label class="fld grow">市区町村<select id="kCity"></select></label>
         <button class="btn main" id="kGo">読み込む</button>
@@ -536,7 +536,7 @@ body:not(.noai) .noai-only{display:none !important}
         <dt>枠</dt><dd>様式の見出しと項目を空で出す。何を書く欄かで迷わなくなります。</dd>
         <dt>拾う</dt><dd>入れた文から「本人・家族の言葉」「日付と約束ごと」「困りごと」を仕分けて並べる。言葉さがしなので取りこぼします。</dd>
         <dt>確かめ</dt><dd>様式ごとに、書けたかどうかを一つずつ確かめる。</dd>
-        <dt>探す</dt><dd class="kaigo-link hide">東京都の介護サービス（指定事業所）を、厚生労働省の公表データから市区町村と種類で引く。使う先だけを一覧に入れる。</dd>
+        <dt>探す</dt><dd class="kaigo-link hide">東京都と大阪市の介護サービス（指定事業所）を、厚生労働省の公表データから市区町村と種類で引く。使う先だけを一覧に入れる。</dd>
         <dt>しぼる</dt><dd>困りごとを選ぶと、登録した資源の中から合いそうなものを出す。インフォーマルは別枠で見せます。</dd>
         <dt>台帳</dt><dd>地域の資源の追加・貼り込み・書き出し。名前の置き換え。下書きの控え（20件）。</dd>
       </dl>
@@ -1081,11 +1081,18 @@ var KD={idx:null,rows:[],city:"",svc:"all",q:"",lim:60};
 (function(){
   if(!window.fetch)return;
   fetch("kaigo/index.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
-    if(!d||!d.cities||!d.cities.length)return;
+    if(!d||!((d.areas&&d.areas.length)||(d.cities&&d.cities.length)))return;
     KD.idx=d;
     var sel=$("kCity");
-    d.cities.forEach(function(c){
-      var o=el("option",null,c.nm+"（"+c.n+"件）");o.value=c.k;sel.appendChild(o);
+    var ars=d.areas||[{nm:"",cities:d.cities||[]}];
+    ars.forEach(function(a){
+      if(!a.cities||!a.cities.length)return;
+      var g=sel;
+      if(a.nm){g=document.createElement("optgroup");g.label=a.nm;}
+      a.cities.forEach(function(c){
+        var o=el("option",null,c.nm+"（"+c.n+"件）");o.value=c.k;g.appendChild(o);
+      });
+      if(a.nm)sel.appendChild(g);
     });
     $("kAsof").textContent=d.asof;
     $("tabKaigo").classList.remove("hide");
