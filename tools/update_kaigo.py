@@ -143,8 +143,9 @@ def main():
                 nm[jis] = city
                 grp[jis] = area
                 addr = (row[7] or "").strip()
-                if row[8].strip():
-                    addr += " " + row[8].strip()
+                bld = (row[8] or "").strip()
+                if bld and not addr.endswith(bld):
+                    addr += " " + bld
                 rec = {"name": row[4].strip(), "svc": label, "code": code,
                        "city": row[3].strip(), "addr": addr,
                        "tel": row[11].strip(), "no": row[15].strip()}
