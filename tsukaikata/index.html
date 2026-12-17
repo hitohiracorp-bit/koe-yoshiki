@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使い方 — 訪問の声から様式へ</title>
+<meta name="description" content="「訪問の声から様式へ」の使い方。記録をつくる・地域の資源を入れる・サービスを組み立てる、の3つを動く画面で説明します。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f3;--panel:#ffffff;--panel2:#eaf0ed;--paper:#fbfaf6;--ink:#141d1b;--muted:#596965;
+  --line:#dae2de;--hair:#e9efec;--accent:#0d5f52;--accent-soft:#e0ece8;--warn:#8f5300;--warn-soft:#faf0e1;
+  --disp:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+  --body:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Noto Sans JP','Meiryo',sans-serif;
+  --mincho:'Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1716;--panel:#171f1d;--panel2:#1e2825;--paper:#1b2320;--ink:#e6eeea;--muted:#95a8a3;
+  --line:#2b3733;--hair:#232e2b;--accent:#58c6ae;--accent-soft:#143029;--warn:#dfa964;--warn-soft:#2b2417;
+  color-scheme:dark;}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.85}
+h1,h2,h3{font-family:var(--disp);font-weight:700;text-wrap:balance;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+header.top{background:var(--panel);border-bottom:1px solid var(--line)}
+header.top .wrap{padding:22px 20px 16px}
+header.top h1{font-size:25px;position:relative;padding-left:14px;line-height:1.35}
+header.top h1::before{content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:4px;border-radius:4px;background:var(--accent)}
+header.top p{margin:4px 0 0 14px;color:var(--muted);font-size:13px}
+a{color:var(--accent)}
+.lead{margin:28px 0 0;font-size:15.5px}
+.lead b{font-weight:700}
+.note{font-size:13.5px;line-height:1.8;border-radius:10px;padding:12px 14px;background:var(--panel2);
+  color:var(--muted);border:1px solid var(--hair);border-left:3px solid var(--line);margin-top:18px}
+.note.warn{background:var(--warn-soft);border-color:var(--warn-soft);border-left-color:var(--warn);color:var(--ink)}
+.note b{color:var(--ink)}
+section.step{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+section.step h2{font-size:18px;display:flex;align-items:center;gap:10px;line-height:1.5}
+section.step h2 .n{font-size:12px;color:var(--panel);background:var(--accent);border-radius:999px;
+  min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section.step h2 .n{color:#06211c}}
+section.step p{margin:10px 0 0;font-size:14.5px}
+section.step figure{margin:18px 0 0}
+section.step img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+section.step figcaption{margin-top:8px;font-size:12.5px;color:var(--muted)}
+ol.pt{margin:12px 0 0;padding-left:1.3em;font-size:14.5px}
+ol.pt li{margin-bottom:6px}
+.quote{font-family:var(--mincho);background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;margin-top:14px;font-size:14.5px;line-height:2;white-space:pre-wrap}
+.go{margin-top:40px;text-align:center}
+.go a{display:inline-block;font-family:var(--disp);font-weight:700;font-size:15px;background:var(--accent);
+  color:#fff;text-decoration:none;border-radius:10px;padding:13px 26px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .go a{color:#06211c}}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>使い方</h1>
+  <p>訪問の声から様式へ ／ 居宅介護支援</p>
+</div></header>
+<div class="wrap">
+
+<p class="lead">やることは3つだけです。<b>話した内容を入れて枠を出す</b>、<b>地域の資源を入れておく</b>、<b>困りごとから資源をしぼる</b>。動く画面で順に見ていきます。</p>
+
+<div class="note warn"><b>先にお読みください。</b>この道具は、入れたものを<b>お使いのブラウザの中だけ</b>に置いています。どこにも送っていません。そのかわり、別の端末や別のブラウザからは見えません。利用者の氏名・住所・電話を入れる欄は、どこにも作っていません。呼び名は整理番号か頭文字でお使いください。</div>
+
+<section class="step">
+  <h2><span class="n">1</span>記録をつくる</h2>
+  <p>訪問から戻ってすぐ、思い出した順に話し言葉のまま打ちます。整える必要はありません。</p>
+  <ol class="pt">
+    <li>呼び名（整理番号か頭文字）と日付、場面を選ぶ</li>
+    <li>話した内容をそのまま打つ</li>
+    <li><b>「拾う」</b>を押すと、本人・家族の言葉／日付と約束ごと／困りごとの3つに仕分けされます</li>
+    <li>様式を選んで<b>「空の枠を出す」</b>。見出しだけの枠が右に出ます</li>
+    <li>左の拾い出しを見ながら、右の枠を埋める</li>
+  </ol>
+  <figure>
+    <img src="koe-1-kiroku.gif" alt="呼び名と話した内容を入れ、拾うを押し、支援経過の空の枠を出すまでの操作" loading="lazy">
+    <figcaption>呼び名 → 話した内容 → 拾う → 空の枠を出す</figcaption>
+  </figure>
+  <p>出てくる枠は、たとえば支援経過（第5表）ならこの形です。</p>
+  <div class="quote">年月日：2026-12-17　場面：訪問
+
+（誰と、どこで、何をしたか）
+
+（本人・家族が言ったこと）「　」
+
+（見て分かったこと。できていたこと、できなくなっていたこと）
+
+（こちらの判断と、その理由）
+
+次回：（いつ・誰が・何を）</div>
+  <p>書き終えたら<b>「書けたか確かめる」</b>を開くと、抜けやすいところが一覧で出ます。<b>「この形でコピー」</b>で記録ソフトに貼れます。</p>
+  <div class="note">文章を作るのはこの道具ではありません。枠と拾い出しを出すところまでです。判断と言葉はご自身のものを書いてください。</div>
+</section>
+
+<section class="step">
+  <h2><span class="n">2</span>地域の資源を入れておく</h2>
+  <p>最初に一度だけ、よく頼る先を入れておきます。<b>ここに入れたものだけ</b>が「サービスの組み立て」に出ます。</p>
+  <ol class="pt">
+    <li><b>1件ずつ足す</b>：名前・種別・範囲・費用・メモを入れて「足す」。最初は5件ほどで十分です</li>
+    <li><b>地域から読み込む</b>：新宿区・渋谷区・小金井市・小平市・府中市・国分寺市は、区市が出している介護保険外のサービスをこちらで集めてあります。地域を選んで「読み込む」と一覧に入ります</li>
+  </ol>
+  <figure>
+    <img src="koe-2-shigen.gif" alt="地域を選んで読み込むと、出典つきの資源が一覧に入る操作" loading="lazy">
+    <figcaption>地域を選ぶ → 読み込む → 出典つきで一覧に入る</figcaption>
+  </figure>
+  <p>読み込んだ1件ずつに、<b>出典のページ</b>と<b>そのページの更新日</b>が付いています。制度は変わるので、利用者に案内する前に出典で確かめてください。確かめたら「確かめた」に印を付けると、赤い<b>要確認</b>が緑に変わります。</p>
+  <div class="note"><b>サロンや住民が担っているものは入っていません。</b>公開されていないためです。そこはご自分で足してください。メモに「配食」「入浴」「送迎」「見守り」などの言葉を入れておくと、次の絞り込みで見つかりやすくなります。</div>
+</section>
+
+<section class="step">
+  <h2><span class="n">3</span>サービスを組み立てる</h2>
+  <p>困りごとを選ぶと、入れてある資源の中から合いそうなものが右に出ます。</p>
+  <ol class="pt">
+    <li>本人の望む暮らし、いま使っているもの、困りごとを書く</li>
+    <li>困っているところを選ぶ（いくつでも）</li>
+    <li>右に、合いそうな資源が困りごとごとに並びます</li>
+  </ol>
+  <figure>
+    <img src="koe-3-kumitate.gif" alt="困りごとの食事と見守りを選ぶと、右に合いそうな資源が出る操作" loading="lazy">
+    <figcaption>困りごとを選ぶ → 入れてある資源から合いそうなものが出る</figcaption>
+  </figure>
+  <p>インフォーマルの登録がないときは、その困りごとでよくある先（配食、会食、買い物の付き添いなど）を挙げて、確かめてみるようお知らせします。</p>
+  <div class="note">ここもAIは使っていません。登録にある名前しか出しませんので、ありもしない事業所が出てくることはありません。単位数や金額の計算もしません。</div>
+</section>
+
+<div class="go"><a href="../">道具を開く</a></div>
+
+<footer>
+入れたものはブラウザの中だけに残ります。端末を共有している場合はご注意ください。<br>
+地域の資源は各区市の公式ページから集めたものです。出典と更新日を1件ずつ付けてあります。
+</footer>
+
+</div>
+</body>
+</html>

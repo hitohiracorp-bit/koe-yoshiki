@@ -64,6 +64,9 @@ header.top h1{font-size:25px;line-height:1.35;position:relative;padding-left:14p
 header.top h1::before{content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:4px;
   border-radius:4px;background:var(--accent)}
 header.top p{margin:0;color:var(--muted);font-size:12.5px;letter-spacing:.02em}
+header.top p.howto{flex:0 0 auto;margin-left:auto}
+header.top p.howto a{color:var(--accent);font-weight:500;text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+header.top p.howto a:hover{border-bottom-color:var(--accent)}
 
 /* タブ */
 nav.tabs{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
@@ -233,6 +236,7 @@ body:not(.noai) .noai-only{display:none !important}
   <div class="wrap">
     <h1>訪問の声から様式へ</h1>
     <p>居宅介護支援　話した内容を記録の形に／サービスの組み立てを考える</p>
+    <p class="howto"><a href="tsukaikata/">はじめての方へ：使い方（動く画面）</a></p>
   </div>
 </header>
 <nav class="tabs" role="tablist" aria-label="画面">
@@ -494,6 +498,7 @@ body:not(.noai) .noai-only{display:none !important}
   <div class="grid2">
     <div class="card">
       <h2>何ができるか</h2>
+      <p class="muted" style="margin:0"><a href="tsukaikata/" style="color:var(--accent);font-weight:500">使い方を動く画面で見る</a>（3つの操作を順に説明しています）</p>
       <h3 style="color:var(--accent)">AIを使わずにできること</h3>
       <dl class="about">
         <dt>枠</dt><dd>様式の見出しと項目を空で出す。何を書く欄かで迷わなくなります。</dd>
