@@ -168,6 +168,10 @@ button.mic.on .dot{animation:pulse 1.1s infinite}
 .res .r .sub{font-size:12.5px;color:var(--muted);line-height:1.7}
 .res .r input[type=checkbox]{width:18px;height:18px;margin-top:4px;accent-color:var(--accent)}
 .res .r .acts{display:flex;gap:6px;align-items:center}
+.res.k .r{grid-template-columns:minmax(0,1fr) auto}
+.res.k .r .sub{font-size:12.5px}
+.res.k .r .acts{align-items:flex-start}
+.kmore{margin-top:10px;text-align:center}
 
 .muted{color:var(--muted);font-size:13px;line-height:1.75}
 .hr{height:1px;background:var(--hair);border:0;margin:2px 0}
@@ -244,6 +248,7 @@ body:not(.noai) .noai-only{display:none !important}
     <button role="tab" data-tab="make" aria-selected="true">記録をつくる</button>
     <button role="tab" data-tab="plan" aria-selected="false">サービスの組み立て</button>
     <button role="tab" data-tab="res" aria-selected="false">地域の資源</button>
+    <button role="tab" data-tab="kaigo" aria-selected="false" id="tabKaigo" class="hide">介護サービス</button>
     <button role="tab" data-tab="pol" aria-selected="false">決めごと</button>
     <button role="tab" data-tab="about" aria-selected="false">この道具について</button>
   </div>
@@ -422,6 +427,7 @@ body:not(.noai) .noai-only{display:none !important}
       <label class="fld">メモ・条件<input type="text" id="nNote" placeholder="例：第2・第4水曜の午後、送迎なし、要介護でも可"></label>
       <p class="muted" style="margin:0">メモに「配食」「入浴」「送迎」「見守り」などの言葉を入れておくと、困りごとからの絞り込みで見つかりやすくなります。</p>
       <div class="row"><button class="btn main" id="addRes">足す</button></div>
+      <p class="muted kaigo-link hide" style="margin:0"><b>介護保険の指定事業所（訪問介護・通所介護・訪問看護など）は、上の「介護サービス」から探して入れられます。</b>東京都ぜんぶが入っています。</p>
       <p class="muted" style="margin:0">何を入れればよいか迷ったら、<b>直近の担当者会議で名前が出た先</b>から入れていくのが早いです。介護保険のサービスだけでなく、近所のサロン・配食・ボランティア・民生委員なども入れてください。そちらのほうが、この道具では役に立ちます。</p>
       <hr class="hr">
       <div id="areaBox" class="hide">
@@ -458,6 +464,32 @@ body:not(.noai) .noai-only{display:none !important}
 </section>
 
 <!-- ========== 決めごと ========== -->
+<section class="page" id="p-kaigo">
+  <div class="grid2">
+    <div class="card">
+      <h2>介護サービスを探す</h2>
+      <p class="muted" style="margin:0">東京都の指定事業所を、厚生労働省が出している公表データから引いています（<b id="kAsof">—</b>）。市区町村を選んで読み込み、種類と名前でしぼってください。</p>
+      <div class="row">
+        <label class="fld grow">市区町村<select id="kCity"></select></label>
+        <button class="btn main" id="kGo">読み込む</button>
+      </div>
+      <div class="note hide" id="kMsg"></div>
+      <div id="kSvcBox" class="hide">
+        <h3>サービスの種類</h3>
+        <div class="chips" id="kSvc"></div>
+        <label class="fld" style="margin-top:12px">名前・住所でしぼる<input type="text" id="kQ" placeholder="例）ステーション　本町　デイ"></label>
+      </div>
+      <div class="note crit">ここに出るのは、<b>公表されている名前と連絡先まで</b>です。いま新しい方を受けられるか、空きがあるか、どんな方を得意とするかは分かりません。必ず電話で確かめてください。更新は年に2回なので、閉じた先が残っていることもあります。</div>
+      <p class="muted" style="margin:0">出典：厚生労働省「介護サービス情報公表システム」オープンデータ。居宅で使う19の種類だけを抜き出しています。施設入所・居住系（特養・老健・有料・グループホームなど）は入れていません。</p>
+    </div>
+    <div class="card">
+      <h2>見つかったもの <span class="cnt" id="kCount"></span></h2>
+      <p class="muted" style="margin:0">「入れる」を押すと<b>「地域の資源」の一覧に入り、「サービスの組み立て」にも出る</b>ようになります。全部は入れずに、実際に使う先だけを入れてください。</p>
+      <div id="kList"></div>
+    </div>
+  </div>
+</section>
+
 <section class="page" id="p-pol">
   <div class="grid2">
     <div class="card ai-only">
@@ -504,6 +536,7 @@ body:not(.noai) .noai-only{display:none !important}
         <dt>枠</dt><dd>様式の見出しと項目を空で出す。何を書く欄かで迷わなくなります。</dd>
         <dt>拾う</dt><dd>入れた文から「本人・家族の言葉」「日付と約束ごと」「困りごと」を仕分けて並べる。言葉さがしなので取りこぼします。</dd>
         <dt>確かめ</dt><dd>様式ごとに、書けたかどうかを一つずつ確かめる。</dd>
+        <dt>探す</dt><dd class="kaigo-link hide">東京都の介護サービス（指定事業所）を、厚生労働省の公表データから市区町村と種類で引く。使う先だけを一覧に入れる。</dd>
         <dt>しぼる</dt><dd>困りごとを選ぶと、登録した資源の中から合いそうなものを出す。インフォーマルは別枠で見せます。</dd>
         <dt>台帳</dt><dd>地域の資源の追加・貼り込み・書き出し。名前の置き換え。下書きの控え（20件）。</dd>
       </dl>
@@ -767,6 +800,7 @@ function go(t){
   for(var j=0;j<ps.length;j++)ps[j].classList.toggle("on",ps[j].id==="p-"+t);
   if(t==="plan"){renderPlanRes();renderNeeds();}
   if(t==="res")renderRes();
+  if(t==="kaigo")renderKaigo();
   window.scrollTo(0,0);
 }
 
@@ -1040,6 +1074,138 @@ function renderPlanRes(){
 }
 $("allRes").addEventListener("click",function(){S.res.forEach(function(r){r.use=true;});save();renderPlanRes();});
 $("noRes").addEventListener("click",function(){S.res.forEach(function(r){r.use=false;});save();renderPlanRes();});
+
+/* ---------- 介護サービス（指定事業所。公開版だけ。ファイルが無ければタブを出さない） ---------- */
+var KSRC="https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html";
+var KD={idx:null,rows:[],city:"",svc:"all",q:"",lim:60};
+(function(){
+  if(!window.fetch)return;
+  fetch("kaigo/index.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.cities||!d.cities.length)return;
+    KD.idx=d;
+    var sel=$("kCity");
+    d.cities.forEach(function(c){
+      var o=el("option",null,c.nm+"（"+c.n+"件）");o.value=c.k;sel.appendChild(o);
+    });
+    $("kAsof").textContent=d.asof;
+    $("tabKaigo").classList.remove("hide");
+    var ls=document.querySelectorAll(".kaigo-link");
+    for(var i=0;i<ls.length;i++)ls[i].classList.remove("hide");
+  })["catch"](function(){});
+})();
+$("kGo").addEventListener("click",function(){
+  var k=$("kCity").value,msg=$("kMsg");
+  msg.classList.remove("hide");msg.className="note";msg.textContent="読み込んでいます…";
+  fetch("kaigo/"+k+".json").then(function(r){
+    if(!r.ok)throw new Error("見つかりません");return r.json();
+  }).then(function(d){
+    KD.rows=d.res||[];KD.city=d.city;KD.svc="all";KD.q="";KD.lim=60;
+    $("kQ").value="";
+    msg.className="note";
+    msg.textContent=d.city+"の"+KD.rows.length+"件を読み込みました。時点は "+d.asof+" です。";
+    buildSvc();
+    $("kSvcBox").classList.remove("hide");
+    renderKaigo();
+  })["catch"](function(){
+    msg.className="note crit";msg.textContent="読み込めませんでした。少し待ってからもう一度お試しください。";
+  });
+});
+function buildSvc(){
+  var box=$("kSvc");box.textContent="";
+  var cnt={},ord=[];
+  KD.rows.forEach(function(r){
+    if(cnt[r.svc]==null){cnt[r.svc]=0;ord.push([r.code,r.svc]);}
+    cnt[r.svc]++;
+  });
+  ord.sort(function(a,b){return a[0]<b[0]?-1:1;});
+  function chip(key,label){
+    var b=el("button","chip",label);b.type="button";b.dataset.k=key;
+    b.addEventListener("click",function(){KD.svc=key;KD.lim=60;renderKaigo();});
+    box.appendChild(b);
+  }
+  chip("all","すべて（"+KD.rows.length+"）");
+  ord.forEach(function(o){chip(o[1],o[1]+"（"+cnt[o[1]]+"）");});
+}
+$("kQ").addEventListener("input",function(){KD.q=this.value.trim();KD.lim=60;renderKaigo();});
+function kFiltered(){
+  return KD.rows.filter(function(r){
+    if(KD.svc!=="all"&&r.svc!==KD.svc)return false;
+    if(KD.q){
+      var hay=r.name+" "+r.addr+" "+r.svc;
+      var ws=KD.q.split(/[\s\u3000]+/);
+      for(var i=0;i<ws.length;i++)if(ws[i]&&hay.indexOf(ws[i])<0)return false;
+    }
+    return true;
+  });
+}
+function kHas(r){
+  for(var i=0;i<S.res.length;i++)if(S.res[i].name===r.name&&S.res[i].area===r.city)return true;
+  return false;
+}
+function kNote(r){
+  var b=[r.svc];
+  if(r.tel)b.push("電話 "+r.tel);
+  if(r.days)b.push(r.days);
+  if(r.cap)b.push("定員 "+r.cap);
+  return b.join("　／　");
+}
+function kaigoRow(r){
+  var row=el("div","r");
+  var mid=document.createElement("div");
+  var nm=el("div","nm",r.name);
+  nm.appendChild(document.createTextNode(" "));
+  nm.appendChild(el("span","kind",r.svc));
+  mid.appendChild(nm);
+  var bits=[];
+  if(r.addr)bits.push(r.addr);
+  if(r.tel)bits.push("電話 "+r.tel);
+  if(r.days)bits.push(r.days);
+  if(r.cap)bits.push("定員 "+r.cap);
+  mid.appendChild(el("div","sub",bits.join("　／　")));
+  if(r.url){
+    var meta=el("div","sub src");
+    var a=document.createElement("a");a.href=r.url;a.target="_blank";a.rel="noopener";a.textContent="事業所のサイト";
+    meta.appendChild(a);mid.appendChild(meta);
+  }
+  var acts=el("div","acts");
+  var inList=kHas(r);
+  var b=el("button","btn small"+(inList?"":" main"),inList?"入れてある":"入れる");
+  b.type="button";b.disabled=inList;
+  b.addEventListener("click",function(){
+    S.res.push({id:uid(),name:r.name,kind:"kaigo",area:r.city,cost:"part",
+      note:kNote(r),use:true,src:KSRC,asof:(KD.idx?KD.idx.asof:""),checked:false});
+    save();b.disabled=true;b.className="btn small";b.textContent="入れてある";
+    toast("「地域の資源」に入れました。");
+  });
+  acts.appendChild(b);
+  row.appendChild(mid);row.appendChild(acts);
+  return row;
+}
+function renderKaigo(){
+  var box=$("kList");box.textContent="";
+  var bs=$("kSvc").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i].dataset.k===KD.svc?"true":"false");
+  if(!KD.rows.length){
+    $("kCount").textContent="";
+    box.appendChild(el("p","muted","左で市区町村を選んで「読み込む」を押してください。"));
+    return;
+  }
+  var list=kFiltered();
+  $("kCount").textContent=list.length+"件";
+  if(!list.length){
+    box.appendChild(el("p","muted","その条件では見つかりませんでした。種類を「すべて」に戻すか、名前の言葉を短くしてみてください。"));
+    return;
+  }
+  var d=el("div","res k");
+  list.slice(0,KD.lim).forEach(function(r){d.appendChild(kaigoRow(r));});
+  box.appendChild(d);
+  if(list.length>KD.lim){
+    var w=el("div","kmore");
+    var b=el("button","btn small","のこり"+(list.length-KD.lim)+"件を出す");b.type="button";
+    b.addEventListener("click",function(){KD.lim+=200;renderKaigo();});
+    w.appendChild(b);box.appendChild(w);
+  }
+}
 
 /* ---------- 地域から読み込む（公開版だけ。ファイルが無ければ出さない） ---------- */
 (function(){
